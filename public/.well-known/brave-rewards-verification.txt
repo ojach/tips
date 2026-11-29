@@ -1,4 +1,0 @@
-This is a Brave Creators publisher verification file.
-
-Domain: ojapp.app
-Token: bb0776ff33bc7217243438609ed79a190794fa51c136bb7db8d9f48e89dcff79

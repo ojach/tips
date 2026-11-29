@@ -1,4 +1,30 @@
 {
+  "free-static-blog-tools": {
+    "show_thumbnail": false,
+    "category": "SEO・Web制作",
+    "published": "2026-11-29",
+    "hub": "dev-seo",
+    "title": "無料で静的ブログを作れるおすすめツール6選｜2026年版",
+    "permalink": "free-static-blog-tools",
+    "language": "ja",
+    "translation": "en--free-static-blog-tools",
+    "meta_description": "Astro、Hugo、Jekyll、Eleventy、Hexo、OJapp Blog Kitを比較。無料の静的ブログを作るためのSSGの選び方と公開先を、個人開発者の視点から解説します。",
+    "excerpt": "無料のSSGを6つ比較。ブログを作る自由度と、記事を書き続ける手軽さから選びます。",
+    "summary": "無料で静的ブログを作るなら、MarkdownなどからHTMLを生成するSSGが便利です。Astroはサイト全体の構築、Hugoは高速なビルド、JekyllはGitHub Pagesとの連携、Eleventyは自由な設計、Hexoはブログ向けテーマの活用に向いています。\n\n私が開発したOJapp Blog Kitは、検索・目次・関連記事・RSS・OGP画像生成など、ブログ運営に必要な機能をまとめた執筆特化型の選択肢です。\n\n生成したサイトはCloudflare PagesやGitHub Pagesなどの無料枠で公開できます。ただし独自ドメインの費用や各サービスの利用条件は別途確認が必要です。ツールを選ぶ際は、最初のサイト構築だけでなく、記事を継続して追加・修正する手間も考えるのがおすすめです。"
+  },
+  "en--free-static-blog-tools": {
+    "show_thumbnail": false,
+    "category": "SEO・Web制作",
+    "published": "2026-11-29",
+    "hub": "dev-seo",
+    "title": "6 Best Free Static Blog Tools in 2026",
+    "permalink": "en/free-static-blog-tools",
+    "language": "en",
+    "translation": "free-static-blog-tools",
+    "meta_description": "Compare Astro, Hugo, Jekyll, Eleventy, Hexo, and OJapp Blog Kit for building a free static blog, from an indie developer’s perspective.",
+    "excerpt": "Six free static site generators compared by design flexibility and everyday publishing workflow.",
+    "summary": "Static site generators (SSGs) turn Markdown and other content into HTML before publication. Astro suits general websites, Hugo prioritizes build speed, Jekyll integrates with GitHub Pages, Eleventy offers design flexibility, and Hexo is geared toward theme-based blogging.\n\nOJapp Blog Kit, which I develop, focuses on writing and blog management with built-in search, related articles, tables of contents, RSS, and Open Graph image generation.\n\nStatic hosting services such as Cloudflare Pages and GitHub Pages offer free tiers, although domain costs and usage conditions still apply. Choose a tool based not only on how you build the initial site, but also on how easily you can keep publishing and editing articles."
+  },
   "cache-sw": {
     "title": "PWAのキャッシュ・Service Worker完全ガイド｜データ保存・オフライン対応・更新の仕組み",
     "permalink": "cache-sw",

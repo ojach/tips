@@ -1,3 +1,7 @@
+---
+updated: 2026-11-29
+---
+
 When you build web services or run a blog as an independent developer, figuring out how to reach people can sometimes be harder than building the product itself.
 
 SEO matters if you want people to find your work through search. But if search becomes the only thing you think about when writing, you can start to lose sight of why you wanted your own website in the first place. I've thought about that balance many times while building OJapp and Petal and running Tips.
@@ -15,6 +19,7 @@ Even a fast website won't help you write regularly if every update involves tedi
 That's why I moved away from WordPress and built my own static site generator, OJapp Blog Kit. I wasn't trying to recreate everything WordPress could do. **I wanted to minimize the work involved in everything other than writing articles.**
 
 - [Why I Left WordPress and Built My Own Blog Engine, OJapp Blog Kit](https://tips.ojapp.app/en/why-i-built-ojapp-blog-kit/) — Why I decided to build my own blogging platform instead of continuing to use an existing one.
+- [6 Best Free Static Blog Tools in 2026](https://tips.ojapp.app/en/free-static-blog-tools/) — A comparison of free SSGs, how to choose one, and the costs of hosting and maintaining a blog.
 
 A blog alone doesn't cover all your development needs, of course. Running services like OJapp and Petal also requires hosting, data storage, a backend, and analytics.
 
