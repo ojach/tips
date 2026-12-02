@@ -1,3 +1,7 @@
+---
+updated: 2026-12-02
+---
+
 *This article was substantially revised on June 5, 2026, based on my real-device testing up to that point. In particular, I reconsidered my earlier assessment of PWAs on iOS.*
 
 Whatever happened to Progressive Web Apps (PWAs)?
