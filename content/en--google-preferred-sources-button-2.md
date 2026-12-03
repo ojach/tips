@@ -1,3 +1,7 @@
+---
+updated: 2026-12-03
+---
+
 Google Search has a feature called **Preferred Sources**.
 
 It allows users to choose websites they trust or enjoy reading, making content from those sources more likely to appear prominently in their Google Search experience.

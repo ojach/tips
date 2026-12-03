@@ -1,3 +1,7 @@
+---
+updated: 2026-12-03
+---
+
 Google検索に「Preferred Sources（優先するニュース提供元）」という機能があります。
 
 ユーザーが気に入ったWebサイトをPreferred Sourcesへ追加すると、そのサイトの記事をGoogle検索で見つけやすくするための仕組みです。
