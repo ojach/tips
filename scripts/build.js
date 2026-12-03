@@ -767,20 +767,15 @@ for (const page of pages) {
   pageRenderer.code = (token) => cachedCode(page.language, token);
   const content = marked.parser(page.contentTokens, { renderer: pageRenderer, extensions: marked.defaults.extensions });
   const translation = pageTranslationPairs.get(page.key) || null;
-  const translationHtml = translation
-    ? `<a class="translation-link" href="${esc(withBase(basePath, `/${translation.permalink}/`))}" lang="${esc(htmlLanguage(translation.language))}">${esc(localeText(page.language).languageName)}</a>`
-    : '';
   const body = fillTemplate(pageTemplate, {
     pageTitle: esc(page.title),
     pageDescription: page.visibleDescription ? `<p class="article-description">${esc(page.visibleDescription)}</p>` : '',
     pageContent: content,
   });
-  // Keep the existing fixed-page template unchanged; insert the language link in its header.
-  const localizedBody = translationHtml
-    ? (body.includes('class="article-head"')
-      ? body.replace(/(<header\b[^>]*class="[^"]*article-head[^"]*"[^>]*>)/, `$1<div class="article-meta">${translationHtml}</div>`)
-      : body.replace(/(<main\b[^>]*>)/, `$1<div class="article-meta">${translationHtml}</div>`))
-    : body;
+  // Fixed-page translations appear in the global header navigation.
+  const pageLanguageUrl = translation
+    ? withBase(basePath, `/${translation.permalink}/`)
+    : '';
   const canonical = absoluteUrl(`/${page.permalink}/`);
   const defaultLanguagePage = translation && translation.language === defaultLanguage ? translation : page;
   const alternateLanguages = translation
@@ -794,7 +789,7 @@ for (const page of pages) {
     canonical,
     site,
     basePath,
-    body: localizedBody,
+    body,
     extra: alternateLanguages,
     customHeadHtml: footerHeadHtml,
     customBodyHtml,
@@ -802,6 +797,7 @@ for (const page of pages) {
     brandColor,
     lang: page.language,
     homePath: page.language === defaultLanguage ? '/' : `/${page.language}/`,
+    languageHomeUrl: pageLanguageUrl,
   }));
 }
 
