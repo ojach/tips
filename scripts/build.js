@@ -383,7 +383,23 @@ for (const file of pageFiles) {
   const description = explicitDescription || raw.replace(/^#+ .*$/gm, '').replace(/<[^>]*>/g, ' ').replace(/[`*_>#\[\]()-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160) || title;
   const visibleDescription = explicitDescription || (firstParagraph ? firstParagraph.text.slice(0, 160) : '');
   if (!explicitDescription && firstParagraph) contentTokens.splice(firstParagraphIndex, 1);
-  pages.push({ key, title, description, visibleDescription, permalink, language: localeKey(meta.language || site.language || 'ja'), footerLabel: meta.footer_label || title, showInFooter: meta.show_in_footer !== false, contentTokens, firstHeading });
+  pages.push({ key, title, description, visibleDescription, permalink, language: localeKey(meta.language || site.language || 'ja'), footerLabel: meta.footer_label || title, showInFooter: meta.show_in_footer !== false, translationKey: meta.translation || '', contentTokens, firstHeading });
+}
+
+// Static pages use explicit translation keys (no en-- filename inference).
+// One-sided declarations create a reverse link for the counterpart.
+const pageByKey = new Map(pages.map((page) => [page.key, page]));
+const pageByPermalink = new Map(pages.map((page) => [page.permalink, page]));
+const pageTranslationPairs = new Map();
+for (const page of pages) {
+  if (!page.translationKey) continue;
+  const target = pageByKey.get(page.translationKey) || pageByPermalink.get(page.translationKey);
+  if (target && target !== page && target.language !== page.language) pageTranslationPairs.set(page.key, target);
+}
+for (const page of pages) {
+  if (pageTranslationPairs.has(page.key) || page.translationKey) continue;
+  const reverse = pages.find((other) => pageTranslationPairs.get(other.key) === page && other.language !== page.language);
+  if (reverse) pageTranslationPairs.set(page.key, reverse);
 }
 
 // Configure the six service cards in site.json -> tools_showcase.
@@ -750,12 +766,26 @@ for (const page of pages) {
   pageRenderer.image = renderer.image;
   pageRenderer.code = (token) => cachedCode(page.language, token);
   const content = marked.parser(page.contentTokens, { renderer: pageRenderer, extensions: marked.defaults.extensions });
+  const translation = pageTranslationPairs.get(page.key) || null;
+  const translationHtml = translation
+    ? `<a class="translation-link" href="${esc(withBase(basePath, `/${translation.permalink}/`))}" lang="${esc(htmlLanguage(translation.language))}">${esc(localeText(page.language).languageName)}</a>`
+    : '';
   const body = fillTemplate(pageTemplate, {
     pageTitle: esc(page.title),
     pageDescription: page.visibleDescription ? `<p class="article-description">${esc(page.visibleDescription)}</p>` : '',
     pageContent: content,
   });
+  // Keep the existing fixed-page template unchanged; insert the language link in its header.
+  const localizedBody = translationHtml
+    ? (body.includes('class="article-head"')
+      ? body.replace(/(<header\b[^>]*class="[^"]*article-head[^"]*"[^>]*>)/, `$1<div class="article-meta">${translationHtml}</div>`)
+      : body.replace(/(<main\b[^>]*>)/, `$1<div class="article-meta">${translationHtml}</div>`))
+    : body;
   const canonical = absoluteUrl(`/${page.permalink}/`);
+  const defaultLanguagePage = translation && translation.language === defaultLanguage ? translation : page;
+  const alternateLanguages = translation
+    ? `<link rel="alternate" hreflang="${esc(htmlLanguage(page.language))}" href="${esc(canonical)}"><link rel="alternate" hreflang="${esc(htmlLanguage(translation.language))}" href="${esc(absoluteUrl(`/${translation.permalink}/`))}"><link rel="alternate" hreflang="x-default" href="${esc(absoluteUrl(`/${defaultLanguagePage.permalink}/`))}">`
+    : '';
   const destination = path.join(out, page.permalink, 'index.html');
   await fs.mkdir(path.dirname(destination), { recursive: true });
   await fs.writeFile(destination, shell({
@@ -764,7 +794,8 @@ for (const page of pages) {
     canonical,
     site,
     basePath,
-    body,
+    body: localizedBody,
+    extra: alternateLanguages,
     customHeadHtml: footerHeadHtml,
     customBodyHtml,
     footerHtml: footerHtmlFor(page.language),
