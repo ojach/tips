@@ -3,18 +3,21 @@
     "title": "このブログについて",
     "description": "ブログや運営者について紹介する固定ページです。",
     "permalink": "about",
+    "translation": "about-en",
     "footer_label": "About Us"
   },
   "privacy-policy": {
     "title": "プライバシーポリシー",
     "permalink": "privacy-policy",
     "language": "ja",
+    "translation": "privacy-policy-en",
     "footer_label": "プライバシーポリシー"
   },
   "contact": {
     "title": "お問い合わせ",
     "permalink": "contact",
-    "language": "ja"
+    "language": "ja",
+    "translation": "contact-en"
   },
   "about-en": {
   "title": "About OJapp Tips",
