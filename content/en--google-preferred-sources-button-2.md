@@ -1,4 +1,4 @@
-Google Search has a feature called **Preferred Sources**.</p>
+Google Search has a feature called **Preferred Sources**.
 
 It allows users to choose websites they trust or enjoy reading, making content from those sources more likely to appear prominently in their Google Search experience.
 
@@ -156,6 +156,40 @@ add_filter(
 ```
 
 This automatically adds the Preferred Sources section to the end of each WordPress post.
+
+## December 2026 update: Preferred Sources becomes Favorites
+
+On December 1, 2026, Google unified Preferred Sources and follows on Search profiles and Discover under the Favorites name.
+
+What was previously a way to select sources primarily for Google Search now connects readers with their favorite sources across Search and Discover. This also includes AI Overviews and AI Mode, although adding a favorite does not guarantee citations or higher search rankings.
+
+According to Google's official documentation update, uncustomized standard JavaScript buttons automatically adopt the new branding without code changes.
+
+### I brought the standard button back to OJapp Tips
+
+When I originally wrote this article, Tips was running on WordPress. Today, it runs on my own static site generator, OJapp Blog Kit. I've now added the new Favorites button to Tips.
+
+On December 3, 2026, I inspected the Tips DOM and found that the implementation uses `span` elements. Here is the equivalent markup for an English-language page:
+
+```html
+<span class="article-favorites" aria-label="Add OJapp Tips to your Google favorites">
+  <span google-add-preferred-source-btn data-lang="en"></span>
+</span>
+```
+
+The existing library is still used. To enable automatic rendering, load it without the `preferred-sources-control="manual"` attribute introduced earlier.
+
+```html
+<script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
+```
+
+In DevTools, the Japanese page's inner `span` had `data-initialized="true"` and `aria-live="polite"`. These were attributes observed in the DOM, not attributes manually specified in the example above. Despite the new branding, the `google-add-preferred-source-btn` attribute remains unchanged.
+
+I previously switched to a custom implementation because the standard button did not appear. This time, I've returned to the standard approach. I have not isolated whether the earlier rendering problem was resolved by Google's update or by changes to my site's architecture.
+
+To me, automatically receiving Google's branding updates is a good reason to use the standard button. If you continue using a custom UI, it is worth reviewing any wording that still refers to Preferred Sources.
+
+Reference: [Google Search Central documentation updates (December 1, 2026)](https://developers.google.com/search/updates)
 
 ## This feels more like a "next entry point" than traditional SEO
 
