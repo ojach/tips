@@ -15,6 +15,7 @@ const dictionaries = {
     linkCopied: 'リンクをコピーしました', copyFailed: 'コピーできませんでした',
     shared: '共有しました', shareCancelled: '共有をキャンセルしました',
     urlCopied: 'URLをコピーしました', shareFailed: 'コピーできませんでした。記事URLをアドレスバーからコピーしてください。',
+    favorites: 'OJapp TipsをGoogleのお気に入りに',
     languageName: 'EN',
   },
   en: {
@@ -33,6 +34,7 @@ const dictionaries = {
     linkCopied: 'Article link copied', copyFailed: 'Could not copy',
     shared: 'Shared', shareCancelled: 'Sharing cancelled',
     urlCopied: 'URL copied', shareFailed: 'Could not copy. Please copy the article URL from the address bar.',
+    favorites: 'Add OJapp Tips to Google Favorites',
     languageName: 'JA',
   },
 };
