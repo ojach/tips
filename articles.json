@@ -1406,30 +1406,30 @@
     "next_article": "en--pwa-vs-webclip2"
   },
   "safari-pwa-limitations": {
-    "title": "SafariのPWA制限とは？できること・できないことまとめ【2026】",
+    "title": "iOSのPWA制限まとめ【2026年】Safariで開発する際の7つの落とし穴",
     "permalink": "safari-pwa-limitations",
     "language": "ja",
     "show_thumbnail": false,
-    "meta_description": "SafariでPWAはどこまで使える？できること・できないことを2026年時点でわかりやすく整理。Service WorkerやWebClipの違い、iPhoneでの現実的な使い方まで解説します。",
-    "excerpt": "SafariでPWAはどこまで使える？できること・できないことを2026年時点でわかりやすく整理。Service WorkerやWebClipの違い、iPhoneでの現実的な使い方まで解説します。",
+    "meta_description": "iPhoneのPWA開発で注意したいSafariの7つの制限を解説。インストール誘導、fullscreen、scope、アイコン、Web Push、オフライン保存、バックグラウンド処理について、Androidとの挙動の違いや実装時の対処方法を整理します。",
+    "excerpt": "iPhoneのPWA開発で注意したいSafariの7つの制限を解説。インストール誘導、fullscreen、scope、アイコン、Web Push、オフライン保存、バックグラウンド処理について、Androidとの挙動の違いや実装時の対処方法を整理します。",
     "category": "iphone",
     "published": "2026-04-06",
     "translation": "en--safari-pwa-limitations-2",
-    "summary": "PWA（Progressive Web Apps）は本来、Webサイトをアプリのように使える技術です。しかし、iPhoneのSafariではこのPWAが制限された状態で動作しています。Safariは他のブラウザと違い、PWAをフルサポートしていません。\n\nPWAはiPhoneでは完全な形では使えない技術になっています。次に、PWAとして期待される機能の多くは制限されています。",
+    "summary": "2026年のiOSではPWAの主要機能が利用できますが、Androidと同じ実装で同じ体験になるとは限りません。SafariではAndroidのような `beforeinstallprompt` が使えず、fullscreenや画面向きの制御にも違いがあります。scope外への移動でブラウザ的なUIが現れたり、`apple-touch-icon` がManifestのアイコン選択に影響したりすることもあります。\n\nWeb Pushはホーム画面Webアプリからユーザー操作をきっかけに許可を求める必要があります。また、オフラインデータの永久保存やバックグラウンドでのJavaScriptの継続実行は保証されません。タイマーなら終了予定時刻から残り時間を再計算するなど、制限を前提とした設計が重要です。\n\n設定で対処できる問題とOS側の制約を区別し、Safariだけでなくホーム画面からの起動でも動作を確認しましょう。",
     "next_article": "pwa-ios-capabilities"
   },
   "en--safari-pwa-limitations-2": {
-    "title": "What Can PWAs Do on iPhone in 2026? Safari Limits Explained",
+    "title": "iOS PWA Limitations in 2026: 7 Safari Pitfalls Developers Should Know",
     "permalink": "en/safari-pwa-limitations-2",
     "language": "en",
     "show_thumbnail": false,
-    "meta_description": "What are the limitations of PWA on Safari? This guide explains what still works, what doesn’t, and why iPhone behaves differently in 2026. A clear breakdown for developers and beginners.",
-    "excerpt": "What are the limitations of PWA on Safari? This guide explains what still works, what doesn’t, and why iPhone behaves differently in 2026. A clear breakdown for developers and beginners.",
+    "meta_description": "Explore seven iOS PWA limitations in 2026, from Safari install prompts and fullscreen to scope, icons, Web Push, offline storage, and background execution.",
+    "excerpt": "Explore seven iOS PWA limitations in 2026, from Safari install prompts and fullscreen to scope, icons, Web Push, offline storage, and background execution.",
     "category": "Mobile",
     "published": "2026-04-06",
     "translation": "safari-pwa-limitations",
-    "summary": "Progressive Web Apps (PWAs) are designed to make websites behave like native apps. However, on iPhone (Safari), PWA functionality is significantly limited. In this guide, we clearly explain what still works and what doesn’t in Safari as of 2026.\n\nSafari has never fully supported PWAs compared to browsers like Chrome. After 2024, Apple introduced changes that further restricted PWA functionality. In short, Safari still supports normal web usage.\n\nThese limitations make PWAs unreliable on iOS. On iPhone, “Add to Home Screen” creates a WebClip, not a full PWA. This is the most stable and realistic approach on iOS today.",
-    "next_article": "en--pwa-iphone-dead-2"
+    "summary": "The core PWA features work on iOS in 2026, but Safari does not offer Android-style install prompts, fullscreen behavior, or guaranteed orientation control. Navigation outside manifest scope can expose browser controls, and `apple-touch-icon` can influence icon selection.\n\nWeb Push requires a Home Screen web app and a user-initiated permission request. Offline storage is not guaranteed to last forever, and JavaScript may stop running in the background. A countdown timer, for example, should calculate remaining time from its target end time rather than counting callbacks.\n\nDistinguish problems you can solve through configuration from platform restrictions you cannot remove. Test the installed Home Screen experience separately from ordinary Safari browsing.",
+    "next_article": "en--pwa-ios-2026-complete-guide"
   },
   "home-screen-business-card": {
     "title": "ホーム画面名刺とは？新しいつながり方「Petal」の考え方と使い方",
