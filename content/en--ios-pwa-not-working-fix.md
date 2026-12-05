@@ -1,3 +1,7 @@
+---
+updated: 2026-12-05
+---
+
 Your iPhone Home Screen web app will not open, shows the wrong page, or stops sending notifications. Before deleting Safari data, try to identify where the problem occurs.
 
 **Open the same website directly in Safari first, then compare it with the Home Screen app.** iPhone supports Home Screen web apps, but some problems can only be fixed by the website operator. This guide focuses on steps you can try as a user.

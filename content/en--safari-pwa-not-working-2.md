@@ -1,3 +1,7 @@
+---
+updated: 2026-12-05
+---
+
 A website works perfectly in Safari, but the moment you add it to an iPhone Home Screen, something changes. Perhaps it opens the wrong page, shows browser controls, or uses an unexpected icon even though the Android version works.
 
 In 2026, iPhone Home Screen web apps are supported. **The useful question is not whether Safari supports PWAs at all, but which part of your implementation produces the unexpected result.** This guide is for developers debugging that difference.
