@@ -1,142 +1,71 @@
-“Why is my PWA not working on iPhone?”
-If you’re asking this, you’re not alone. Since 2024, many developers and users have run into this exact issue.
+Your iPhone Home Screen web app will not open, shows the wrong page, or stops sending notifications. Before deleting Safari data, try to identify where the problem occurs.
 
-Here’s the truth:
+**Open the same website directly in Safari first, then compare it with the Home Screen app.** iPhone supports Home Screen web apps, but some problems can only be fixed by the website operator. This guide focuses on steps you can try as a user.
 
-**On iOS, PWAs often don’t work as expected due to Safari limitations.**
+## Quick fixes to try first
 
-In this guide, we’ll break down the real causes—and show you fixes you can try immediately.
+Open Safari and enter the website URL. Check whether the page loads and whether you can sign in. Then open the existing Home Screen icon.
 
+If neither works, check your connection and whether the service is available. If only the Home Screen app fails, the saved launch destination, installation settings or app data may be involved. Close and reopen the app, check your connection, and restart the iPhone if needed. These steps do not require deleting stored data.
 
+<div class="balloon balloon-boder">
+<figure class="balloon__img balloon__img-left">
+<div><img src="/images/appin2.webp" alt=""></div>
+<figcaption class="balloon__name">Appin</figcaption>
+</figure>
+<div class="balloon__text balloon__text-right">
+💡 Compare Safari and the Home Screen app before deleting any data.
+</div>
+</div>
 
-## 1. Safari Limitations (The Main Cause)
+## Add to Home Screen is missing
 
-On iPhone, all browsers use Safari’s engine (WebKit).
-This means PWA behavior is entirely controlled by Safari.
+Links opened from social media or messaging apps may be displayed in an in-app browser. Copy the URL and open it directly in Safari. Tap Share and look for Add to Home Screen, including farther down the share menu.
 
-After 2024, Apple restricted several PWA features:
+For more details, see [what to check when Add to Home Screen is missing on iPhone](https://tips.ojapp.app/en/home-add-cannot-3/).
 
-- Unstable Service Worker behavior
-- Incomplete manifest support
-- Broken standalone (app-like) display
+## The app opens in Safari instead
 
- 	
- 	
- 	
+A Home Screen icon can represent a browser shortcut or a web app. If the addition interface offers an Open as Web App option, check that it is enabled when you want an app-like window.
 
-So even if your setup is correct,
-**PWA may still not behave properly.**
+Where possible, compare a newly added icon with the existing one before removing anything. If browser-style controls appear only after you follow a link, the destination may be outside the app's configured navigation scope. That may be something only the website developer can change.
 
+## The app opens the wrong page
 
+If you saved a product or article but the icon opens the homepage, the website may have specified a different launch URL. A login screen may also be the result of an authentication redirect.
 
-## 2. Cache Issues (Old Version Still Showing)
+Open the intended page directly in Safari, check its URL, and try adding it again. If the same destination still opens, the website's launch configuration may be responsible rather than your iPhone settings.
 
-PWAs rely heavily on caching.
-Sometimes, the problem is simply that the old version is still being served.
+## The app shows old content
 
-Common symptoms:
+If Safari shows the latest page but the Home Screen app does not, close and reopen the app. Use its refresh or update control if available. Check whether you are signed in to the same account.
 
-- Icon doesn’t update
-- UI changes don’t appear
-- Old content keeps showing
+The website's caching and update strategy may be responsible if the problem persists. Clearing Safari website data is not a guaranteed fix for a Home Screen web app because their stored data can be handled separately.
 
- 	
- 	
- 	
+Treat deleting the app or website data as a last resort. You may lose sign-in information, local settings or unsynced content. Back up anything important first, and ask the service operator if you are unsure what will be removed.
 
-This is not a bug—
-**it’s how caching is designed to work.**
+## The Home Screen icon is not updating
 
+A website's new logo does not necessarily replace an existing Home Screen icon immediately. If the app content is current, an outdated icon alone does not mean the app has failed.
 
+Compare with a fresh addition if possible. If even a newly added icon uses the old image, the website's icon configuration may be the reason.
 
-## 3. Service Worker Not Updating
+## Push notifications are not working
 
-Service Workers don’t update automatically in all cases.
+Web Push is supported for eligible iPhone Home Screen web apps. Check whether the service actually offers notifications and whether you have enabled them inside the app. Review the app's notification permission in iPhone Settings and check whether a Focus mode is suppressing alerts.
 
-This can lead to:
+Adding a website to the Home Screen does not automatically give it a notification feature. The service must implement it.
 
-- Old Service Worker still controlling the app
-- New code not being applied
-- Inconsistent behavior across sessions
+## The app does not work offline
 
- 	
- 	
- 	
+Not every PWA is designed to work offline. Signing in, fetching current information or sending data may require a connection. Reopen the app while connected and check whether the service advertises offline functionality.
 
-This is one of the most common reasons PWAs “break.”
+For a broader explanation of available features, see [what PWAs can and cannot do on iPhone](https://tips.ojapp.app/en/pwa-ios-2026-complete-guide/).
 
+## When the problem is on the website's side
 
+If the problem continues, tell the service operator whether Safari works, whether only the Home Screen app fails, and which action reproduces the problem. Your iOS version and a screenshot without personal information can also help.
 
-## 4. PWA Requirements Not Fully Met
+If you develop the website yourself, use [the developer guide to Safari PWA configuration and launch issues](https://tips.ojapp.app/en/safari-pwa-not-working-2/).
 
-Sometimes the issue is simply that the app is not recognized as a proper PWA.
-
-- No HTTPS
-- Incomplete manifest.json
-- Service Worker not registered
-
- 	
- 	
- 	
-
-In this case, it behaves like a normal website—not a PWA.
-
-
-
-## Fixes You Can Try Right Now
-
-### 1. Clear Safari Cache
-
-Go to:
-Settings → Safari → Advanced → Website Data → Remove site data
-
-This forces Safari to load the latest version.
-
-### 2. Remove and Re-add the Home Screen Icon
-
-Delete the app from the home screen, then add it again.
-This often resolves outdated cache issues.
-
-### 3. Update Your Service Worker
-
-Make sure your Service Worker is properly updating:
-
-- Use versioned cache names
-- Review `skipWaiting` usage
-- Ensure old caches are deleted
-
- 	
- 	
- 	
-
-### 4. Test in a Clean Environment
-
-Try opening your site in private mode or another device to verify if caching is the issue.
-
-### 5. Design for WebClip (iOS Reality)
-
-In 2026, the safest approach is:
-
-**Design your iOS experience as a WebClip, not a full PWA.**
-
-
-
-## Summary
-
-- Safari limitations are the main cause
-- Cache often prevents updates from appearing
-- Service Worker updates are critical
-- Some apps are not fully recognized as PWAs
-- WebClip-first design is safer on iPhone
-
- 	
- 	
- 	
- 	
- 	
-
-The key point is this:
-
-**Your PWA is not necessarily broken—it’s limited by iOS.**
-
-Understanding these limitations will help you design more stable and reliable web experiences.
+A missing installation option and a malfunctioning installed app are different problems. Identifying your symptom first can save you from deleting data or reinstalling an app unnecessarily.

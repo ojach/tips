@@ -1258,32 +1258,32 @@
     "next_article": "en--scroll-seo-2"
   },
   "safari-pwa-not-working": {
-    "title": "SafariでPWAが使えない理由｜iPhoneで動かない本当の原因を解説【2026年版】",
+    "title": "SafariでPWAが動かない原因は？iPhoneのManifest・scope・起動設定を確認",
     "permalink": "safari-pwa-not-working",
     "language": "ja",
     "show_thumbnail": false,
-    "meta_description": "Safari（iPhone）でPWAが動かないのはなぜ？Service Workerやホーム画面アプリが制限される理由、Appleの仕様変更、2026年時点の正しい理解を初心者にもわかりやすく解説します。",
-    "excerpt": "Safari（iPhone）でPWAが動かないのはなぜ？Service Workerやホーム画面アプリが制限される理由、Appleの仕様変更、2026年時点の正しい理解を初心者にもわかりやすく解説します。",
+    "meta_description": "SafariでPWAが期待通りに動かない開発者向けに、スタンドアロン表示、Manifest、start_url、scope、アイコン、Service Workerの確認方法を解説します。",
+    "excerpt": "SafariでPWAが期待通りに動かない開発者向けに、スタンドアロン表示、Manifest、start_url、scope、アイコン、Service Workerの確認方法を解説します。",
     "category": "iphone",
     "published": "2026-03-21",
-    "hub": "ios-pwa",
     "translation": "en--safari-pwa-not-working-2",
-    "summary": "SafariではPWAが“本来の形では動かなくなっている”のが原因です。2026年時点の仕様をもとにわかりやすく解説します。まず前提として、SafariはもともとPWAへの対応が限定的でした。\n\n“PWAを本気で推しているブラウザではなかった”のです。WebKit（Safariのエンジン）の仕様を大きく変更しました。",
-    "next_article": "pwa-not-working-iphone"
+    "summary": "iPhoneのPWAが動かない場合は、Safariの通常表示とホーム画面からの起動を分けて確認します。起動時の表示モードやURLが違う場合は、追加時の設定、Manifestの読み込み、display、start_urlを調べます。リンクを押した後だけブラウザ風のUIが出るならscopeを確認します。\n\nアイコンが違う場合はapple-touch-iconの影響も考えられます。Service Workerはホーム画面起動に必須ではなく、古い内容が表示される問題はキャッシュや更新処理として別に切り分けます。\n\n追加・起動・移動の順に実機で確認すれば、OS固有の制限と設定ミスを区別しやすくなります。",
+    "next_article": "pwa-not-working-iphone",
+    "hub": "ios-pwa"
   },
   "en--safari-pwa-not-working-2": {
-    "title": "Why Your PWA Doesn’t Work on iPhone Safari and How to Fix It",
+    "title": "Why Your PWA Doesn’t Work on iPhone Safari: Manifest, Scope and Installation Issues",
     "permalink": "en/safari-pwa-not-working-2",
     "language": "en",
     "show_thumbnail": false,
-    "meta_description": "Why doesn’t your PWA work on Safari or iPhone? This guide explains the real reasons—Apple’s limitations, Service Worker issues, WebClip behavior, and what actually changed between 2024 and 2026.",
-    "excerpt": "Why doesn’t your PWA work on Safari or iPhone? This guide explains the real reasons—Apple’s limitations, Service Worker issues, WebClip behavior, and what actually changed between 2024 and 2026.",
+    "meta_description": "Debug iPhone Safari PWA issues: check standalone mode, manifest loading, start_url, scope, Home Screen icons and Service Worker caching.",
+    "excerpt": "Debug iPhone Safari PWA issues: check standalone mode, manifest loading, start_url, scope, Home Screen icons and Service Worker caching.",
     "category": "Mobile",
     "published": "2026-03-21",
-    "hub": "ios-pwa-en",
     "translation": "safari-pwa-not-working",
-    "summary": "This question has become increasingly common since 2024. PWAs no longer function in their original form on Safari. and what actually changed between 2024 and 2026.\n\nFirst, it’s important to understand that Safari has always had limited PWA support. In other words, Safari was never a browser that fully embraced PWAs. to comply with EU regulations.\n\nPWA became unreliable on Safari. it behaves as a WebClip, not a real PWA. In short, the “app-like” features of PWAs are mostly gone on iOS.\n\nThis is how Safari is designed now. it’s the platform’s limitation. PWAs are not completely unusable on Safari.",
-    "next_article": "en--safari-pwa-limitations-2"
+    "summary": "If a PWA behaves unexpectedly on iPhone, compare Safari with a Home Screen launch first. Check the installation settings, display mode, manifest and start_url. Browser controls appearing after navigation may indicate an out-of-scope URL. An unexpected icon may involve apple-touch-icon. Service Workers are not mandatory for Home Screen launch; stale content requires separate cache and lifecycle debugging. Test installation, launch and navigation independently.",
+    "next_article": "en--safari-pwa-limitations-2",
+    "hub": "ios-pwa-en"
   },
   "pwa-iphone-dead": {
     "title": "iPhoneでPWAはもう使えない？2026年の結論と今できること",
@@ -1356,12 +1356,12 @@
     "permalink": "pwa-not-working-iphone",
     "language": "ja",
     "show_thumbnail": false,
-    "meta_description": "iPhoneでPWAが動かない原因は？Safariの仕様変更やService Workerの問題、キャッシュの影響などをわかりやすく解説。今すぐ試せる対処法もまとめたトラブル解決ガイド。",
-    "excerpt": "iPhoneでPWAが動かない原因は？Safariの仕様変更やService Workerの問題、キャッシュの影響などをわかりやすく解説。今すぐ試せる対処法もまとめたトラブル解決ガイド。",
+    "meta_description": "iPhoneのPWAが開かない、ホーム画面に追加できない、古い画面が出る、通知が来ないときの対処法を症状別に解説。データ削除前に確認するポイントも紹介します。",
+    "excerpt": "iPhoneのPWAが開かない、ホーム画面に追加できない、古い画面が出る、通知が来ないときの対処法を症状別に解説。データ削除前に確認するポイントも紹介します。",
     "category": "PWA",
     "published": "2026-04-06",
     "translation": "en--ios-pwa-not-working-fix",
-    "summary": "この問題は2024年以降、多くの開発者・ユーザーが直面しています。iPhoneではPWAが“本来の仕様通りに動かないケースが多い”のが原因です。しかし2024年以降、SafariはPWAのサポートを大きく制限しました。\n\nService Workerは自動では更新されません。",
+    "summary": "iPhoneのPWAが動かないときは、まずSafariで同じURLを開き、ホーム画面からの起動だけに問題があるか確認します。追加メニューがない場合はアプリ内ブラウザではなくSafariで開き直し、アプリ風に表示されない場合は追加時の設定を確認します。\n\n古い画面が出る場合はアプリを開き直し、通知が来ない場合はアプリ側の通知機能とiPhoneの通知設定を確認します。オフライン利用はサービス側の対応が必要です。\n\nデータ削除や再追加は最後に検討してください。ログイン情報や未同期のデータを失う場合があります。端末側で解決できなければ、症状と再現手順を運営者に伝えましょう。",
     "next_article": "safari-pwa-not-working"
   },
   "en--ios-pwa-not-working-fix": {
@@ -1369,12 +1369,12 @@
     "permalink": "en/ios-pwa-not-working-fix",
     "language": "en",
     "show_thumbnail": false,
-    "meta_description": "Is your PWA not working on iPhone? Learn the real causes—Safari limitations, cache issues, Service Worker problems—and how to fix them quickly in 2026.",
-    "excerpt": "Is your PWA not working on iPhone? Learn the real causes—Safari limitations, cache issues, Service Worker problems—and how to fix them quickly in 2026.",
+    "meta_description": "iPhone PWA not working? Try symptom-based fixes for missing Add to Home Screen, wrong launch pages, stale content, notifications and offline issues.",
+    "excerpt": "iPhone PWA not working? Try symptom-based fixes for missing Add to Home Screen, wrong launch pages, stale content, notifications and offline issues.",
     "category": "PWA",
     "published": "2026-04-06",
     "translation": "pwa-not-working-iphone",
-    "summary": "If you’re asking this, you’re not alone. Since 2024, many developers and users have run into this exact issue. On iOS, PWAs often don’t work as expected due to Safari limitations.\n\nOn iPhone, all browsers use Safari’s engine (WebKit). This means PWA behavior is entirely controlled by Safari. PWAs rely heavily on caching.\n\nSometimes, the problem is simply that the old version is still being served. Service Workers don’t update automatically in all cases. Sometimes the issue is simply that the app is not recognized as a proper PWA.\n\nIn this case, it behaves like a normal website—not a PWA.",
+    "summary": "If an iPhone PWA is not working, open the same URL in Safari and compare it with the Home Screen app. For missing installation options, open the page directly in Safari. For browser-style display, check the installation settings. Reopen the app if content is stale, and check notification permissions if alerts are missing. Offline access depends on the service. Delete app or website data only as a last resort, since local information may be lost. Report persistent problems to the service operator.",
     "next_article": "en--pwa-install-button-not-showing-2"
   },
   "iphone-add-to-home": {
