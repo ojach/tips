@@ -1,20 +1,24 @@
-You want to add a website to your Android home screen, but **Add to Home Screen is nowhere to be found.**</p>
+---
+updated: 2026-12-05
+---
 
-Or perhaps you expected Add to Home Screen but Chrome shows Install instead. Maybe the site was added, but the icon has a small Chrome badge, or launching it opens a different page.
+If Add to Home Screen is missing in Chrome on Android, first open the website directly in Chrome and tap the three-dot menu.
 
-Android can be confusing here because placing a website on the home screen and installing a PWA are not always the same thing.
+Look for **Add to Home Screen**, **Install**, or **Install app**. The wording may vary depending on your Chrome version and the website.
 
-So if the exact words “Add to Home Screen” are missing, that does not necessarily mean the site cannot be added.
+If none of these options appear, check whether you are using an in-app browser or whether the web app is already installed.
 
-In this article, I will start with the things an Android user can check immediately, then move into Web App Manifest and PWA settings for developers.
+A missing Install option does not necessarily mean that the website cannot be added as a home screen shortcut.
 
 ## First check: Does Chrome show “Install” instead?
 
-The first thing to check is the wording in Chrome's menu.
+1. Open the website directly in Chrome on your Android device.
+2. Tap the three-dot menu in the upper-right corner.
+3. Look for Add to Home Screen, Install, or Install app.
+4. If Chrome offers a choice between installing the app and creating a shortcut, select the option that suits your needs.
+5. Follow the on-screen instructions.
 
-Depending on how Chrome handles the site, the relevant action may appear as **Install** rather than Add to Home Screen.
-
-So before assuming the option has disappeared, open the Chrome menu and look for an installation-related action as well.
+If none of these options are available, continue with the troubleshooting steps below.
 
 <div class="balloon balloon-boder">
 <figure class="balloon__img balloon__img-left">
@@ -201,7 +205,7 @@ Separating those two questions makes Android installation problems much easier t
 
 iPhone has a different installation flow and a different set of common problems, including Safari's share sheet, image sharing, and in-app browsers.
 
-[See the iPhone guide: Why “Add to Home Screen” is missing and how to fix it](https://tips.ojapp.app/home-add-cannot/).
+[See the iPhone guide: Why “Add to Home Screen” is missing and how to fix it](https://tips.ojapp.app/en/home-add-cannot-3/).
 
 ## Conclusion
 
