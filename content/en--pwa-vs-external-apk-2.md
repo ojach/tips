@@ -1,4 +1,8 @@
-One way to distribute an Android app without Google Play is to host an APK file on a website and let users install it directly.</p>
+---
+updated: 2026-12-05
+---
+
+One way to distribute an Android app without Google Play is to host an APK file on a website and let users install it directly.
 
 PWAs can also be installed or added to the home screen directly from a website, so they do not necessarily require Google Play either.
 
@@ -12,7 +16,7 @@ But underneath, they are completely different.
 
 In this article, I will compare PWAs and externally distributed APKs, including how they are installed, updated, secured, and what kinds of device capabilities they can use.
 
-## The biggest difference: a PWA is Web, an APK is an Android app
+## Is an APK different from a PWA?
 
 This is the most important distinction.
 
