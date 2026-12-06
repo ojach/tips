@@ -1378,18 +1378,18 @@
     "next_article": "en--pwa-install-button-not-showing-2"
   },
   "iphone-add-to-home": {
-    "title": "iPhoneでホーム画面に追加する方法【2026年版】初心者でも簡単にできる手順",
+    "title": "iPhoneでWebサイトをホーム画面に追加する方法【2026年版】",
     "permalink": "iphone-add-to-home",
     "language": "ja",
     "show_thumbnail": false,
-    "meta_description": "iPhoneでホーム画面にWebサイトやアプリを追加する方法をわかりやすく解説。Safariの操作手順からアイコン設定まで、2026年最新版のやり方を初心者向けにまとめました。",
-    "excerpt": "iPhoneでホーム画面にWebサイトやアプリを追加する方法をわかりやすく解説。Safariの操作手順からアイコン設定まで、2026年最新版のやり方を初心者向けにまとめました。",
+    "meta_description": "iPhoneでWebサイトをホーム画面に追加する方法をSafariの操作手順に沿って解説。共有ボタンの場所、追加時の名前の変更、「Webアプリとして開く」の意味、追加したアイコンの移動や削除まで初心者向けに紹介します。ホーム画面に追加が表示されない場合の対処記事も案内します。",
+    "excerpt": "Safariで開いたWebサイトをホーム画面へ。追加手順から「Webアプリとして開く」の設定、アイコンの整理・削除まで解説します。",
     "category": "iphone",
     "published": "2026-04-06",
-    "hub": "pwa-install",
     "translation": "en--iphone-add-to-home-2",
-    "summary": "ホーム画面に追加する方法をステップごとに解説します。まずはSafariで、ホーム画面に追加したいサイトを開きます。iPhoneではSafariでのみ追加が可能なので注意してください。\n\nPWAとWebClipの違いに関してはこちらで確認してください。",
-    "next_article": "pwa-vs-webclip"
+    "summary": "iPhoneでWebサイトをホーム画面に追加するには、Safariで追加したいページを開き、共有ボタン（四角に上向きの矢印）をタップします。共有メニューを下へスクロールして「ホーム画面に追加」を選び、名前を確認して「追加」を押せば完了です。\n\n「Webアプリとして開く」が表示される場合は、オンにすると通常のブラウザUIを抑えたアプリ風の画面で利用できます。オフにするとブラウザで開く入口になります。オフライン対応などはサイト側の実装によります。\n\n追加時には名前を変更できますが、アイコン画像は基本的にサイト側の設定によります。追加したアイコンは長押しで移動・削除できます。ただし削除時には保存データに注意してください。\n\n「ホーム画面に追加」が見つからない場合は、画像ではなくWebページそのものをSafariで開いているか確認しましょう。",
+    "next_article": "pwa-vs-webclip",
+    "hub": "pwa-install"
   },
   "en--iphone-add-to-home-2": {
     "title": "How to Add a Website to Your iPhone Home Screen (2026 Guide)",
