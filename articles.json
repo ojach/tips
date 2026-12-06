@@ -3332,7 +3332,7 @@
     "language": "en",
     "show_thumbnail": false,
     "meta_description": "How to remove the top blur in iOS 27 PWAs. Explore a real-device experiment using fixed-panel transitions and a CSS-only workaround without JavaScript.",
-    "excerpt": "A hamburger menu revealed an unexpected fix for iOS 27's PWA blur.",
+    "excerpt": "How to remove the top blur in iOS 27 PWAs. Explore a real-device experiment using fixed-panel transitions and a CSS-only workaround without JavaScript.",
     "summary": "The iOS 27 PWA top blur can sometimes be removed using CSS alone, without JavaScript or changes to iPhone settings.\n\nIn real-device testing, two CSS-based workarounds were effective:\n\n- Extending a sticky header into the safe area using `env(safe-area-inset-top)`.\n- Placing a small fixed element at the top of the screen.\n\nThe effect was originally discovered by opening and closing a hamburger menu. A fixed-panel transition reproduced the behavior, and further testing revealed simpler CSS-only solutions.\n\nThe blur appears to be a system-level visual effect. Neither `backdrop-filter: none` nor changes to the status bar meta setting removed it in testing.\n\nThese are experimental workarounds, not official Apple solutions. Results may vary depending on the page layout, device, and iOS version.",
     "category": "iOS",
     "published": "2026-09-24",
