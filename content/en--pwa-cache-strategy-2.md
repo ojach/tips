@@ -1,3 +1,7 @@
+---
+updated: 2026-12-11
+---
+
 When a PWA keeps showing an old version of a page, the first thing to check is how its Service Worker handles requests. A cache strategy determines whether a request is served from the cache, the network, or a combination of both.
 
 The three common strategies are **Cache First, Network First, and Stale-While-Revalidate (SWR)**. You do not have to choose just one for your entire website.
