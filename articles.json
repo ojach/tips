@@ -1216,18 +1216,18 @@
     "next_article": "pwa-offline-support-basics"
   },
   "en--pwa-cache-strategy-2": {
-    "title": "Understanding PWA Cache Strategies: Cache First, Network First, and Stale-While-Revalidate (Beginner-Friendly Guide)",
+    "title": "PWA Cache Strategies Explained: Cache First vs Network First vs Stale-While-Revalidate",
     "permalink": "en/pwa-cache-strategy-2",
     "language": "en",
     "show_thumbnail": false,
-    "meta_description": "Learn how PWA cache strategies work and why your site sometimes “doesn’t update.” This beginner-friendly guide explains Cache First, Network First, and Stale-While-Revalidate with clear examples, helping you choose the best strategy for speed, reliability, and SEO.",
-    "excerpt": "Learn how PWA cache strategies work and why your site sometimes “doesn’t update.” This beginner-friendly guide explains Cache First, Network First, and Stale-While-Revalidate with clear examples, helping you choose the best strategy for speed, reliability, and SEO.",
+    "meta_description": "Compare PWA caching strategies: Cache First, Network First, and Stale-While-Revalidate. Learn when to use each and how they affect speed, updates, and offline access.",
+    "excerpt": "Compare PWA caching strategies: Cache First, Network First, and Stale-While-Revalidate. Learn when to use each and how they affect speed, updates, and offline access.",
     "category": "PWA",
     "published": "2026-02-14",
-    "hub": "cache-sw-en",
     "translation": "pwa-cache-strategy",
-    "summary": "Among all PWA features, cache strategy is the part that confuses beginners the most. in a way that even complete beginners can understand. Because PWAs cache files locally, they can load extremely fast.\n\nBut if the strategy is wrong, updates fail to appear and the user keeps seeing outdated content. Super fast — but rarely updates. This strategy is not suitable for blogs or frequently updated content.\n\nBest for websites with frequent updates. If your site content changes often, this strategy is the safest choice. The most balanced strategy: fast and up-to-date.\n\nit prioritizes speed over freshness.",
-    "next_article": "en--how-pwa-offline-support-works"
+    "summary": "Cache First returns cached content when available, Network First tries the network before falling back to cached content, and Stale-While-Revalidate returns cached content while refreshing the cache in the background. The best strategy depends on the resource, not the entire PWA. Versioned CSS and images can use Cache First, article pages can use Network First, and public article lists can use Stale-While-Revalidate. Offline access requires a cached response or a fallback. If updates do not appear, check the cache strategy, HTTP caching, and the Service Worker lifecycle separately.",
+    "next_article": "en--how-pwa-offline-support-works",
+    "hub": "cache-sw-en"
   },
   "mobile-exit-patterns": {
     "title": "モバイル読者が“離脱する瞬間”を具体的に解説｜スマホ時代の行動パターンを徹底分析",
