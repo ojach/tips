@@ -1,4 +1,29 @@
 {
+  "pwa-user-selectable-icons": {
+    "title": "PWAのアイコンをユーザーが選べるようにする方法｜URLクエリと動的Manifestの活用",
+    "permalink": "pwa-user-selectable-icons",
+    "language": "ja",
+    "show_thumbnail": false,
+    "meta_description": "Webサイト運営者・PWA開発者向けに、ユーザーがインストール時のアイコンを選べる機能の実装方法を解説。UDAのTimerを例にURLクエリ、動的Manifest、iPhone対応を紹介します。",
+    "excerpt": "Webサイト運営者・PWA開発者向けに、ユーザーがインストール時のアイコンを選べる機能の実装方法を解説。UDAのTimerを例にURLクエリ、動的Manifest、iPhone対応を紹介します。",
+    "summary": "PWA開発者は、複数のアイコンを用意し、ユーザーが設定画面で選んだ画像を動的Manifestのiconsに反映することで、インストール時のアイコン選択機能を実装できます。\n\nUDAのデモであるMy Timerでは、青・赤・緑・紫の4色を用意し、URLのiconクエリで選択を保持します。ページ読み込み時にojapp:iconとapple-touch-icon、faviconを切り替え、OJapp FREEでManifestを生成します。\n\n設定変更後は確定したURLへ実際に遷移してからホーム画面へ追加します。起動URLやアプリの識別子にもクエリを活用できます。これはサイト運営者が提供する選択機能であり、インストール済みアイコンを即時変更する仕組みではありません。",
+    "category": "PWA",
+    "published": "2026-12-12",
+    "translation": "en--pwa-user-selectable-icons",
+    "hub": "home-design"
+  },
+  "en--pwa-user-selectable-icons": {
+    "title": "How to Let Users Choose Their PWA Icon: URL Queries and Dynamic Manifests",
+    "permalink": "en/pwa-user-selectable-icons",
+    "language": "en",
+    "show_thumbnail": false,
+    "meta_description": "A guide for website owners and PWA developers to implement selectable installation icons using URL query parameters, dynamic manifests and iPhone icon handling, with a UDA Timer demo.",
+    "excerpt": "A guide for website owners and PWA developers to implement selectable installation icons using URL query parameters, dynamic manifests and iPhone icon handling, with a UDA Timer demo.",
+    "summary": "PWA developers can offer a set of icons and generate a manifest reflecting the user’s choice before installation. My Timer, a UDA demo, stores one of four colors in the icon query parameter and updates ojapp:icon, apple-touch-icon and the favicon on page load. OJapp FREE generates the manifest. After changing settings, users navigate to the configured URL before adding it to the home screen. Query-aware identity and launch URLs can distinguish configurations, subject to browser behavior. This is a developer-provided installation feature, not an immediate change to an already installed icon.",
+    "category": "PWA",
+    "published": "2026-12-12",
+    "translation": "pwa-user-selectable-icons"
+  },
   "free-static-blog-tools": {
     "show_thumbnail": false,
     "category": "SEO・Web制作",
