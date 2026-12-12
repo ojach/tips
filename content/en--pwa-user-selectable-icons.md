@@ -12,7 +12,7 @@ Normally, the developer specifies images in the manifest's `icons` field. But th
 
 ## Demo: My Timer, a UDA example
 
-[My Timer](https://ojapp.app/timer/) lets users choose a duration from 1 to 60 minutes, count up or down, and display seconds or minutes and seconds. There are four icon options: Blue, Red, Green and Purple, each supplied as a 512×512 PNG.
+[My Timer](https://ojapp.app/en/timer/) lets users choose a duration from 1 to 60 minutes, count up or down, and display seconds or minutes and seconds. There are four icon options: Blue, Red, Green and Purple, each supplied as a 512×512 PNG.
 
 For example, a red five-minute countdown timer uses this URL:
 
