@@ -1,6 +1,6 @@
 ## About Us
 
-Our website address is http://tips.ojapp.app/en/.
+Our website address is https://tips.ojapp.app/en/.
 
 OJapp Tips (referred to below as “this site”) has established the following Privacy Policy to ensure that users' personal information is handled appropriately.
 
@@ -17,8 +17,9 @@ We do not disclose personal information we collect to third parties except in th
 
 ## 3. Use of Analytics Tools
 
-This site may use Google Analytics to analyze website traffic.  
-In doing so, anonymous traffic data may be collected through cookies, but this data does not personally identify individuals.
+This site uses Cloudflare Web Analytics to understand how the site is used, monitor page load performance, and improve the site.
+
+[How Cloudflare Web Analytics Works](https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/)
 
 ## 4. Advertising
 
