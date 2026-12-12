@@ -1,4 +1,8 @@
-I was building a small web tool for use as a PWA and decided to add a print button.</p>
+---
+updated: 2026-12-12
+---
+
+I was building a small web tool for use as a PWA and decided to add a print button.
 
 In JavaScript, that should be about as simple as it gets: call `window.print()` and let the browser handle the rest.
 
@@ -11,6 +15,11 @@ The print interface opened normally in Safari, but when I launched the exact sam
 My first assumption was that I had broken something in my own code. So instead of changing the implementation immediately, I started comparing Safari and standalone mode step by step on an iPhone running iOS 27.
 
 ## window.print() worked normally in Safari
+
+Here is the website I used for testing:\
+[https://oj-app.github.io/x/print-test](https://oj-app.github.io/x/print-test?utm_source=chatgpt.com)
+
+The easiest way to see the difference is to try it yourself before and after adding it to your home screen. (Please note that the website is in Japanese.)
 
 I used the same HTML for both tests. The only difference was whether the page was opened directly in Safari or launched from the home screen in `standalone` mode.
 

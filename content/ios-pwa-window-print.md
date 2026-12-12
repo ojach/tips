@@ -1,4 +1,8 @@
-PWA用のちょっとしたWebツールを作っていて、印刷ボタンを付けようと思いました。</p>
+---
+updated: 2026-12-12
+---
+
+PWA用のちょっとしたWebツールを作っていて、印刷ボタンを付けようと思いました。
 
 JavaScriptなら`window.print()`を呼ぶだけです。
 
@@ -11,6 +15,9 @@ Safariでは普通に印刷画面が開くのに、同じページをiPhoneの�
 最初は自分のコードを疑いました。ただ、こういうときにSafariだけ、PWAだけ、と順番に切り分けていくと結構おもしろい結果が出ます。今回はiOS 27の実機で、`window.print()`の前後まで追ってみました。
 
 ## まずSafariでwindow.print()を試す
+
+検証に使ったサイトはこちらです。[https://oj-app.github.io/x/print-test](https://oj-app.github.io/x/print-test)
+ホーム画面に追加前と後で実際に使ってもらうとわかりやすいです。
 
 今回使ったのは同じHTMLです。Safariで普通に開いた場合と、ホーム画面へ追加して`standalone`で起動した場合だけを変えて比較しました。
 
