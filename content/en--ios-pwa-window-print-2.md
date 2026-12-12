@@ -17,7 +17,7 @@ My first assumption was that I had broken something in my own code. So instead o
 ## window.print() worked normally in Safari
 
 Here is the website I used for testing:\
-[https://oj-app.github.io/x/print-test](https://oj-app.github.io/x/print-test?utm_source=chatgpt.com)
+[https://oj-app.github.io/x/print-test](https://oj-app.github.io/x/print-test)
 
 The easiest way to see the difference is to try it yourself before and after adding it to your home screen. (Please note that the website is in Japanese.)
 
