@@ -111,6 +111,18 @@ function withBase(basePath, pathname) {
   return `${basePath}${cleanPath}` || '/';
 }
 
+function normalizeAttributes(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
+  return Object.fromEntries(Object.entries(value)
+    .filter(([key, val]) => key.trim() && ['string', 'number', 'boolean'].includes(typeof val) && String(val).trim())
+    .map(([key, val]) => [key.trim(), String(val).trim()]));
+}
+
+function renderAttributes(attributes) {
+  const entries = Object.entries(attributes || {});
+  return entries.length ? `<dl class="article-attributes">${entries.map(([key, value]) => `<div class="article-attribute"><dt>${esc(key)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>` : '';
+}
+
 function fillTemplate(template, values) {
   return template.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key] ?? '');
 }
@@ -230,7 +242,15 @@ const codeGridStyles = `<style>
 .code-grid > .code-block .code-language { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 @media (max-width:480px) { .prose .code-grid, .code-grid { gap:8px; } }
 </style>`;
-const customHeadHtml = (await fs.readFile(path.join(root, 'templates/custom-head.html'), 'utf8')) + thumbnailStyles + codeGridStyles;
+const attributeStyles = `<style>
+.article-attributes { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0; padding:0; font-size:.78rem; line-height:1.5; }
+.article-attribute { display:inline-flex; flex-wrap:wrap; align-items:baseline; gap:0 4px; max-width:100%; min-width:0; padding:3px 8px; border:1px solid currentColor; border-color:color-mix(in srgb,currentColor 20%,transparent); border-radius:6px; overflow-wrap:anywhere; }
+.article-attribute dt, .article-attribute dd { margin:0; min-width:0; max-width:100%; }
+.article-attribute dt { opacity:.75; }
+.article-attribute dt::after { content:":"; }
+.article-head .article-attributes { margin-top:12px; font-size:.85rem; }
+</style>`;
+const customHeadHtml = (await fs.readFile(path.join(root, 'templates/custom-head.html'), 'utf8')) + thumbnailStyles + codeGridStyles + attributeStyles;
 const customBodyHtml = await fs.readFile(path.join(root, 'templates/custom-body-end.html'), 'utf8');
 const siteUrl = new URL(site.url);
 const basePath = siteUrl.pathname.replace(/\/$/, '');
@@ -522,7 +542,7 @@ for (const file of files) {
   const permalink = String(frontMatter.permalink ?? meta.permalink ?? defaultPermalink).replace(/^\/+|\/+$/g, '');
   const prefix = permalink.split('/')[0];
   const language = prefix === 'en' ? 'en' : prefix === 'ja' ? 'ja' : (configuredLanguage || (inferredEnglish ? 'en' : siteLanguage));
-  articles.push({ key, title, description, visibleDescription, rawContent: raw, contentTokens, excerpt: explicitExcerpt || description, summary: meta.summary || '', permalink, language, published: frontMatter.published ?? meta.published ?? '', updated: frontMatter.updated ?? meta.updated ?? '', category: frontMatter.category ?? meta.category ?? '', nextArticleKey: meta.next_article || '', hubKey: meta.hub || '', translationKey: meta.translation || '', metaLanguage: language, pwaIcon: meta.pwa_icon || '', thumbnail: meta.thumbnail || '', thumbnailAlt: meta.thumbnail_alt || title, showThumbnail: meta.show_thumbnail !== false, tokens, firstHeading });
+  articles.push({ key, title, description, visibleDescription, rawContent: raw, contentTokens, excerpt: explicitExcerpt || description, summary: meta.summary || '', attributes: normalizeAttributes(meta.attributes), permalink, language, published: frontMatter.published ?? meta.published ?? '', updated: frontMatter.updated ?? meta.updated ?? '', category: frontMatter.category ?? meta.category ?? '', nextArticleKey: meta.next_article || '', hubKey: meta.hub || '', translationKey: meta.translation || '', metaLanguage: language, pwaIcon: meta.pwa_icon || '', thumbnail: meta.thumbnail || '', thumbnailAlt: meta.thumbnail_alt || title, showThumbnail: meta.show_thumbnail !== false, tokens, firstHeading });
 }
 articles.sort((a, b) => (b.published || '').localeCompare(a.published || '') || a.title.localeCompare(b.title));
 
@@ -570,6 +590,7 @@ const makeSearchIndex = (languageArticles) => languageArticles.map((article) => 
   published: article.published,
   displayDate: formatDate(article.published, article.language),
   category: article.category,
+  attributes: article.attributes,
   thumbnail: optimizedImageUrl(basePath, article.thumbnail),
 }));
 const defaultLanguage = localeKey(site.language || 'ja');
@@ -604,7 +625,7 @@ for (const language of languages) {
   const searchFilename = language === defaultLanguage ? 'search-index.json' : `search-index.${language}.json`;
   const searchIndexUrl = withBase(basePath, `/${searchFilename}`);
   const pageCount = Math.max(1, Math.ceil(languageArticles.length / articlesPerPage));
-  const cardsFor = (page) => languageArticles.slice((page - 1) * articlesPerPage, page * articlesPerPage).map((article) => `<li class="article-card${article.thumbnail ? ' has-thumbnail' : ''}" data-card>${article.thumbnail ? `<img class="card-thumbnail" src="${esc(optimizedImageUrl(basePath, article.thumbnail))}" alt="" loading="lazy">` : ''}<div class="card-copy"><div class="article-meta">${article.published ? `<time datetime="${esc(article.published)}">${esc(formatDate(article.published, article.language))}</time>` : `<span>${esc(labels.noDate)}</span>`}${article.category ? ` · ${esc(article.category)}` : ''}</div><h2><a href="${esc(withBase(basePath, `/${article.permalink}/`))}">${esc(article.title)}</a></h2><p>${esc(article.excerpt)}</p></div></li>`).join('');
+  const cardsFor = (page) => languageArticles.slice((page - 1) * articlesPerPage, page * articlesPerPage).map((article) => `<li class="article-card${article.thumbnail ? ' has-thumbnail' : ''}" data-card>${article.thumbnail ? `<img class="card-thumbnail" src="${esc(optimizedImageUrl(basePath, article.thumbnail))}" alt="" loading="lazy">` : ''}<div class="card-copy"><div class="article-meta">${article.published ? `<time datetime="${esc(article.published)}">${esc(formatDate(article.published, article.language))}</time>` : `<span>${esc(labels.noDate)}</span>`}${article.category ? ` · ${esc(article.category)}` : ''}</div><h2><a href="${esc(withBase(basePath, `/${article.permalink}/`))}">${esc(article.title)}</a></h2><p>${esc(article.excerpt)}</p>${renderAttributes(article.attributes)}</div></li>`).join('');
   const languageHomeUrl = languages.length > 1
     ? withBase(basePath, languageHomePath(language === 'en' ? 'ja' : 'en'))
     : '';
@@ -623,7 +644,7 @@ for (const language of languages) {
       articleCards: cardsFor(page) || `<li class="empty">${esc(labels.noArticles)}</li>`,
       pagination,
       sideDescription: esc(labels.sideDescription),
-      searchScriptUrl: esc(withBase(basePath, '/js/search.js?v=1')),
+      searchScriptUrl: esc(withBase(basePath, '/js/search.js?v=2')),
     });
     const destination = path.join(out, pageRoute.replace(/^\/+|\/+$/g, ''), 'index.html');
     await fs.mkdir(path.dirname(destination), { recursive: true });
@@ -742,7 +763,7 @@ for (const article of articles) {
     : '';
   const favoritesHtml = `<span class="article-favorites" aria-label="${esc(labels.favorites)}"><span google-add-preferred-source-btn data-lang="${article.language === 'en' ? 'en' : 'ja'}"></span></span>`;
   const articleDescriptionHtml = article.visibleDescription ? `<p class="article-description">${esc(article.visibleDescription)}</p>` : '';
-  const articleBody = `<main class="article"><header class="article-head"><div class="article-meta-row"><div class="article-meta">${article.published ? `<time datetime="${esc(article.published)}">${esc(formatDate(article.published, article.language))}</time>` : ''}${article.category ? ` · ${esc(article.category)}` : ''}${translationHtml ? ` · ${translationHtml}` : ''}</div>${favoritesHtml}</div><h1>${esc(article.title)}</h1>${articleDescriptionHtml}</header>${thumbnail}${summaryHtml}${tocHtml}<article class="prose">${html}${hubSectionsByParent.get(article.key) || ''}</article>${articleActions}${nextSection}${authorSection}${recommendationSection}<p class="muted"><a href="${esc(withBase(basePath, articleHomePath))}">${esc(labels.backToArticles)}</a></p></main><script>${shareScript}</script>`;
+  const articleBody = `<main class="article"><header class="article-head"><div class="article-meta-row"><div class="article-meta">${article.published ? `<time datetime="${esc(article.published)}">${esc(formatDate(article.published, article.language))}</time>` : ''}${article.category ? ` · ${esc(article.category)}` : ''}${translationHtml ? ` · ${translationHtml}` : ''}</div>${favoritesHtml}</div><h1>${esc(article.title)}</h1>${articleDescriptionHtml}${renderAttributes(article.attributes)}</header>${thumbnail}${summaryHtml}${tocHtml}<article class="prose">${html}${hubSectionsByParent.get(article.key) || ''}</article>${articleActions}${nextSection}${authorSection}${recommendationSection}<p class="muted"><a href="${esc(withBase(basePath, articleHomePath))}">${esc(labels.backToArticles)}</a></p></main><script>${shareScript}</script>`;
   const defaultLanguageArticle = translation && translation.language === defaultLanguage ? translation : article;
   const alternateLanguages = translation
     ? `<link rel="alternate" hreflang="${esc(htmlLanguage(article.language))}" href="${esc(canonical)}"><link rel="alternate" hreflang="${esc(htmlLanguage(translation.language))}" href="${esc(absoluteUrl(`/${translation.permalink}/`))}"><link rel="alternate" hreflang="x-default" href="${esc(absoluteUrl(`/${defaultLanguageArticle.permalink}/`))}">`

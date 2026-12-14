@@ -33,6 +33,27 @@ if (input && list) {
     return element;
   };
 
+  const attributeEntries = (article) => {
+    const value = article.attributes;
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return [];
+    return Object.entries(value).filter(([key, val]) => key.trim() && ['string', 'number', 'boolean'].includes(typeof val) && String(val).trim());
+  };
+
+  const renderAttributes = (parent, article) => {
+    const entries = attributeEntries(article);
+    if (!entries.length) return;
+    const dl = document.createElement('dl');
+    dl.className = 'article-attributes';
+    for (const [key, value] of entries) {
+      const group = document.createElement('div');
+      group.className = 'article-attribute';
+      addText(group, 'dt', key);
+      addText(group, 'dd', String(value));
+      dl.append(group);
+    }
+    parent.append(dl);
+  };
+
   const removePagination = () => {
     pagination?.remove();
     pagination = null;
@@ -109,6 +130,7 @@ if (input && list) {
       heading.append(link);
       copy.append(heading);
       addText(copy, 'p', article.excerpt || article.description || '');
+      renderAttributes(copy, article);
       item.append(copy);
       list.append(item);
     }
@@ -138,7 +160,7 @@ if (input && list) {
 
     setSearchMode(true);
     matchingArticles = articles.filter((article) =>
-      [article.title, article.description, article.category]
+      [article.title, article.description, article.category, ...attributeEntries(article).flat()]
         .filter(Boolean)
         .join(' ')
         .toLocaleLowerCase()
