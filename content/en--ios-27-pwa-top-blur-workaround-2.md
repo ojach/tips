@@ -1,3 +1,7 @@
+---
+updated: 2026-12-14
+---
+
 When I open a PWA from the home screen on iOS 27, a large blurred area can appear across the top of the screen.
 
 It is not limited to the status bar containing the clock, signal, and battery indicators. The blur can extend farther down into the header, making logos, buttons, and other content underneath look blurred.
@@ -259,6 +263,8 @@ That led to another test on OJapp Tips, then to isolating the CSS, testing a tra
 PWA behavior is not determined by the Manifest alone.
 
 Especially on iPhone, there are behaviors that only become visible when the OS, WebKit, standalone mode, and the page's own UI all interact.
+
+For a baseline comparison on older releases, see [OpenPWA's iOS 18 status-bar measurement notes](https://openpwa.net/guides/field-notes-status-bar-geometry/#measure-the-active-geometry), which document the exact active viewport and `safe-area-inset` values measured on a real iPhone 16 Pro running iOS 18.6.2.
 
 ## A fixed-panel transition removed the iOS 27 PWA top blur in my test
 

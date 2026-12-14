@@ -1,3 +1,7 @@
+---
+updated: 2026-12-14
+---
+
 iOS 27でホーム画面に追加したPWAを開くと、画面上部に広いブラーが表示されるようになってしまいました。
 
 時計や電波、バッテリーが表示されるステータスバーだけではなく、その下にあるヘッダー付近までぼかされるため、サイトによってはロゴやボタンがにじんで見えます。
@@ -255,6 +259,8 @@ Google Search ConsoleをPWAとして使っていて、たまたまメニュー�
 PWAはManifestだけを見ていても分からないことがかなりあります。
 
 特にiPhoneでは、OSとWebKitとホーム画面起動が組み合わさった時にだけ見える挙動があります。
+
+なお、旧世代のiOS環境におけるベースライン比較として、iPhone 16 Pro（iOS 18.6.2）実機でステータスバー領域や `safe-area-inset` の実測値を記録した [OpenPWAのiOS 18ステータスバー計測ノート（英語）](https://openpwa.net/guides/field-notes-status-bar-geometry/#measure-the-active-geometry) も参考になります。
 
 ## iOS 27のPWA上部ブラーは固定パネル操作で消せるケースがあった
 
