@@ -1,4 +1,30 @@
 {
+  "website-downtime-seo": {
+    "title": "Webサイトは何日間停止するとGoogleの検索結果から消えるのか？",
+    "permalink": "website-downtime-seo",
+    "language": "ja",
+    "show_thumbnail": false,
+    "meta_description": "サーバー障害でWebサイトが何日間停止するとGoogleの検索結果から消えるのか。Googleの公式資料をもとに、503・404の違い、インデックス削除のリスク、復旧後のSEOへの影響を解説。WordPressと静的サイトの障害要因も比較します。",
+    "excerpt": "Googleが示す1〜2日の目安とは？サーバー停止と検索結果の関係を公式資料から読み解きます。",
+    "summary": "Googleが短期的なサイト停止の目安として示しているのは1〜2日です。一時的なメンテナンスではHTTP 503を返す方法が推奨されていますが、数日間エラーが続くとURLがインデックスから削除される可能性があります。停止から48時間でサイト全体が一律に消えるという仕様ではありません。\n\n多数のURLでエラーが発生すると、正常なページも含めてクロール頻度が低下する場合があります。復旧後は元のURLとコンテンツが正常に取得できるか確認し、Search Consoleでインデックス登録状況を確認します。以前の検索順位に戻る時期は保証されません。\n\n静的サイトでは公開済みHTMLの配信にPHPやデータベースを必要としないため、障害要因を減らせます。配信基盤やDNSの障害は残りますが、記事を公開し続けるための依存関係を減らすこともSEOを支えるサイト設計の一つです。",
+    "category": "SEO",
+    "published": "2026-12-15",
+    "hub": "dev-seo",
+    "translation": "en--website-downtime-seo"
+  },
+  "en--website-downtime-seo": {
+    "title": "How Long Can a Website Be Offline Before Disappearing from Google Search?",
+    "permalink": "en/website-downtime-seo",
+    "language": "en",
+    "show_thumbnail": false,
+    "meta_description": "Google’s official guidance on website downtime, HTTP 503 and 404, indexing risks, search recovery, and static versus dynamic hosting dependencies.",
+    "excerpt": "What does Google’s one-to-two-day guidance mean for your website?",
+    "summary": "Google recommends one to two days as a short-term shutdown window. HTTP 503 is appropriate for temporary maintenance, but errors persisting for several days can lead to URL removal from the index. There is no universal 48-hour deadline for an entire site.\n\nWidespread errors can reduce crawling even for healthy pages. After recovery, verify original URLs and content, then check indexing in Search Console. Previous rankings are not guaranteed to return on a fixed schedule.\n\nStatic websites can serve published HTML without PHP or a database, reducing failure dependencies. DNS and delivery outages remain possible, but reducing the components required to keep articles accessible is part of an SEO-conscious architecture.",
+    "category": "SEO",
+    "published": "2026-12-15",
+    "hub": "dev-seo-en",
+    "translation": "website-downtime-seo"
+  },
   "pwa-user-selectable-icons": {
     "title": "PWAのアイコンをユーザーが選べるようにする方法｜URLクエリと動的Manifestの活用",
     "permalink": "pwa-user-selectable-icons",
