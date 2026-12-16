@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 
 When I open a PWA from the home screen on iOS 27, a large blurred area can appear across the top of the screen.
@@ -15,6 +15,30 @@ While testing the behavior on a real iPhone, however, I noticed something unexpe
 That observation led to an experiment: could I reproduce whatever the drawer menu was doing without actually showing a menu?
 
 **Important: This article documents experimental behavior observed in an iOS 27 environment. It is not an official Apple API or recommended WebKit technique, and an OS update may change the behavior at any time.**
+
+## December 16, 2026 Update: Top Blur Behavior Changes in iOS 27.3
+
+After hearing about improvements to the PWA top blur in iOS 27.3, I updated my iPhone and tested the behavior again on a real device.
+
+For this comparison, I launched OJapp Tips from the home screen before and after the OS update.
+
+### Before updating
+
+![PWA top blur before updating to iOS 27.3](IMG_3377.jpg)
+
+### After updating to iOS 27.3
+
+![PWA top blur and header appearance in iOS 27.3](IMG_3380.jpg)
+
+The comparison shows a change in the positioning of the header relative to the status bar.
+
+However, some blur is still visible around the header in iOS 27.3. Based on this test alone, I cannot conclude that the system-level blur has been completely removed.
+
+The exact blur coverage and safe-area behavior still require further testing.
+
+As this comparison demonstrates, an iOS update can change how standalone web apps are rendered. If you are using any of the CSS or JavaScript workarounds described in this article, make sure to verify their behavior on the iOS versions you support.
+
+The following sections document my original experiments and workarounds developed before the iOS 27.3 update.
 
 ## First I tried Reduce Transparency
 

@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-12
+updated: 2026-12-16
 ---
 
 I was building a small web tool for use as a PWA and decided to add a print button.
@@ -13,6 +13,46 @@ It did not.
 The print interface opened normally in Safari, but when I launched the exact same page from the iPhone home screen as a PWA, pressing the button appeared to do nothing.
 
 My first assumption was that I had broken something in my own code. So instead of changing the implementation immediately, I started comparing Safari and standalone mode step by step on an iPhone running iOS 27.
+
+## December 16, 2026 Update: PWA Printing Works Again in iOS 27.3!
+
+After updating my iPhone to iOS 27.3, I returned to the same test page and tested `window.print()` again in standalone mode.
+
+And this time, the print interface actually opened!
+
+Previously, calling `window.print()` did not appear to initiate the print process. In iOS 27.3, the print interface opens and the page is rendered correctly in the print preview.
+
+I also checked the event log after closing the print interface.
+
+The log confirmed the following:
+
+- Standalone display mode
+- Return from `print()`
+- `beforeprint`
+- `print=true`
+- `print=false`
+- `afterprint`
+
+All three print-related signals that previously failed to respond were now observable.
+
+| Test | Earlier iOS 27 environment | iOS 27.3 |
+| --- | --- | --- |
+| window.print() call | Reached | Reached |
+| beforeprint | No response | Fired |
+| matchMedia('print') | No response | Changed |
+| afterprint | No response | Fired |
+| Print interface | Not displayed | Displayed |
+| Print preview | Unavailable | Displayed |
+
+**In my real-device test, iOS 27.3 restored the print flow in standalone PWAs.**
+
+I have not tested physical printer output, but the return of the print interface, preview, and related events is a significant improvement.
+
+For business-oriented web applications that handle invoices, quotations, receipts, and other documents, printing is not simply an optional convenience.
+
+This update removes one of the barriers to implementing printing in iPhone PWAs.
+
+The following sections document my original tests conducted before this improvement.
 
 ## window.print() worked normally in Safari
 
@@ -101,7 +141,9 @@ Instead, the print process that followed the call in Safari appeared not to star
 
 This is not the only area where iPhone home screen web apps can behave differently from Safari. I keep more of those practical differences in [my overview of PWA limitations on iPhone](https://tips.ojapp.app/en/safari-pwa-limitations-2/).
 
-## What can you do if your PWA needs printing?
+## Printing workarounds for earlier iOS 27 versions
+
+Although the print interface now opens in iOS 27.3, the following alternatives may still be useful when supporting older iOS versions.
 
 In this test, I did not find a way to make the standalone PWA open the normal print interface through `window.print()`.
 
@@ -121,4 +163,6 @@ It turned into a very iPhone-like debugging session.
 
 Still, this is exactly why I prefer recording what actually happens on a real device rather than stopping at “printing does not work.” Knowing where the behavior starts to diverge makes the result much more useful later.
 
-If a future iOS or WebKit update changes this behavior, I plan to run the same test again and update the results.
+On December 16, 2026, I repeated the same test on iOS 27.3 and confirmed that the print interface and related events were working again.
+
+This is exactly why keeping reproducible test pages available is so valuable.

@@ -3364,32 +3364,44 @@
     "hub": "1p1a-en"
   },
   "ios-27-pwa-top-blur-workaround": {
-    "title": "iOS 27のPWA上部ブラーを消せる？ハンバーガーメニューから見つけた回避策",
+    "title": "iOS 27のPWA上部ブラーを消す方法｜CSS・JavaScriptによる対策とiOS 27.3の検証",
     "permalink": "ios-27-pwa-top-blur-workaround",
     "language": "ja",
     "show_thumbnail": false,
-    "meta_description": "iOS 27でPWAをホーム画面から開くと上部に広いブラーが表示されることがあります。CSSやmetaでは消せなかった表示が、ハンバーガーメニューの開閉で消えることを発見。固定パネルを使って再現した実機検証と回避策を紹介します。",
-    "excerpt": "ハンバーガーメニューの開閉で消えた謎のブラー。CSSだけでも対処できる？",
-    "summary": "iOS 27でPWAの画面上部に表示される広いブラーは、CSSだけで消すことができます。実機検証では、`header`を`sticky`にして`env(safe-area-inset-top)`で背景を広げる方法や、画面最上部に小さな固定要素を置く方法が有効でした。\n\n発見のきっかけは、ハンバーガーメニューを開閉するとブラーが消えるという現象です。当初はJavaScriptで透明な固定パネルを動かす方法を試しましたが、その後CSSだけでも同様の結果を確認できました。\n\nヘッダーを変更したくない場合は専用の固定要素を使い、スクロールに合わせて背景色を変えたい場合はJavaScriptを組み合わせる方法もあります。\n\nただし、これらはApple公式の解決策ではなく、iOSやWebKitの更新によって動作が変わる可能性があります。",
+    "meta_description": "iOS 27のPWAでヘッダーやロゴがぼやける上部ブラーへの対策を実機検証。ハンバーガーメニューの描画挙動から発見したJavaScriptによる回避策や、safe-area-inset-topを活用したCSSだけの実装方法、iOS 27.3へのアップデート前後の表示変化を紹介します。",
+    "excerpt": "iOS 27のPWA上部に表示される広いブラーをCSSやJavaScriptで回避する方法を紹介。iOS 27.3へのアップデート後の表示挙動についても実機で再検証しました。",
+    "summary": "iOS 27では、ホーム画面から起動したPWAのステータスバーだけでなく、ヘッダー付近までシステム側のブラーが広がる現象を確認しました。通常のCSSによるぼかしの解除やステータスバー用metaでは解決できませんでしたが、固定パネルをスライドさせることでブラーが消える挙動を発見しました。\n\nその後、headerをsafe areaまで広げる方法や、画面最上部に専用の固定要素を配置するCSSだけの回避策も確認しています。\n\n**2026年12月16日にはiOS 27.3で再検証を行い、画面上部の表示挙動に変化を確認しました。** ただし、ブラー自体は残っており、完全解消とは断定できません。この記事では、実機検証の経緯と具体的な回避コードを紹介します。",
     "category": "iphone",
     "published": "2026-09-24",
     "hub": "ios-pwa",
     "translation": "en--ios-27-pwa-top-blur-workaround-2",
-    "next_article": "ios-pwa-window-print"
+    "next_article": "ios-pwa-window-print",
+    "attributes": {
+      "対象端末": "iPhone",
+      "検証環境": "iOS 27 / iOS 27.3",
+      "検証内容": "PWA上部ブラーの表示・回避策",
+      "最終検証日": "2026-12-16"
+    }
   },
   "en--ios-27-pwa-top-blur-workaround-2": {
-    "title": "Removing the Top Blur in iOS 27 PWAs: An Experimental Workaround Found Through a Hamburger Menu",
+    "title": "How to Remove the Top Blur in iOS 27 PWAs: CSS Workarounds and iOS 27.3 Update",
     "permalink": "en/ios-27-pwa-top-blur-workaround-2",
     "language": "en",
     "show_thumbnail": false,
-    "meta_description": "How to remove the top blur in iOS 27 PWAs. Explore a real-device experiment using fixed-panel transitions and a CSS-only workaround without JavaScript.",
-    "excerpt": "How to remove the top blur in iOS 27 PWAs. Explore a real-device experiment using fixed-panel transitions and a CSS-only workaround without JavaScript.",
-    "summary": "The iOS 27 PWA top blur can sometimes be removed using CSS alone, without JavaScript or changes to iPhone settings.\n\nIn real-device testing, two CSS-based workarounds were effective:\n\n- Extending a sticky header into the safe area using `env(safe-area-inset-top)`.\n- Placing a small fixed element at the top of the screen.\n\nThe effect was originally discovered by opening and closing a hamburger menu. A fixed-panel transition reproduced the behavior, and further testing revealed simpler CSS-only solutions.\n\nThe blur appears to be a system-level visual effect. Neither `backdrop-filter: none` nor changes to the status bar meta setting removed it in testing.\n\nThese are experimental workarounds, not official Apple solutions. Results may vary depending on the page layout, device, and iOS version.",
+    "meta_description": "Explore CSS and JavaScript workarounds for the iOS 27 PWA top blur, including safe-area techniques and real-device comparisons before and after updating to iOS 27.3.",
+    "excerpt": "A real-device investigation into the iOS 27 PWA top blur, CSS-only workarounds, and changes observed after updating to iOS 27.3.",
+    "summary": "In iOS 27, a system-level blur can extend beyond the status bar and affect headers, logos, and buttons in standalone PWAs. Standard CSS blur controls and legacy status bar meta settings did not resolve the issue in my original tests.\n\nI discovered an experimental workaround by reproducing the movement of a hamburger menu's fixed panel. Further testing also revealed CSS-only approaches using safe-area padding or a dedicated fixed element at the top of the screen.\n\n**On December 16, 2026, I tested the behavior again after updating to iOS 27.3 and observed changes in the top-area layout.** Some blur remains visible, so complete removal has not been confirmed. This article documents the original experiments, practical workarounds, and the latest real-device observations.",
     "category": "iOS",
     "published": "2026-09-24",
     "hub": "ios-pwa-en",
     "translation": "ios-27-pwa-top-blur-workaround",
-    "next_article": "en--ios-pwa-window-print-2"
+    "next_article": "en--ios-pwa-window-print-2",
+    "attributes": {
+      "Target Device": "iPhone",
+      "Test Environment": "iOS 27 / iOS 27.3",
+      "Test Details": "PWA top blur and workarounds",
+      "Last Tested": "2026-12-16"
+    }
   },
   "pwa-change-launch-url-wrong-page": {
     "title": "ホーム画面に追加したPWAの起動URLは変更できる？違うページが開く時の直し方",
@@ -3448,18 +3460,25 @@
     "next_article": "en--pwa-scope-iphone-android-difference-2"
   },
   "ios-pwa-window-print": {
-    "title": "iPhone iOS27のPWAでwindow.print()が動かない？Safariと実機で比較検証してみた",
+    "title": "iPhoneのPWAでwindow.print()が動かない問題｜iOS 27.3で修正を確認",
     "permalink": "ios-pwa-window-print",
     "language": "ja",
     "show_thumbnail": false,
-    "meta_description": "iOS 27のiPhoneでwindow.print()を実機検証。Safariでは印刷できるのに、ホーム画面から起動したPWAでは反応なし。beforeprint、afterprint、matchMedia('print')まで確認して、どこで止まっているのかを切り分けました。",
-    "excerpt": "同じJavaScriptなのに、SafariとPWAで印刷処理が変わる実機検証。",
-    "summary": "iOS 27の実機検証では、Safariで正常に動作する`window.print()`が、ホーム画面から起動したPWA（standalone）では動作しませんでした。\n\n同じHTMLとJavaScriptを使用し、どちらも`window.print()`の呼び出しまでは正常に実行されています。しかしPWAでは印刷画面が開かず、`beforeprint`、`afterprint`、`matchMedia('print')`も反応しませんでした。一方、Safariではすべて確認でき、連続印刷時の確認画面も表示されました。\n\nこの結果から、PWAでは印刷処理自体が開始されていないように見えますが、iOSの仕様なのか不具合なのかは断定できません。\n\n現時点で印刷機能が必要なら、Safariで開いて印刷するか、PDFを生成・表示する方法が現実的です。",
+    "meta_description": "iPhoneのPWAでwindow.print()が動かない問題がiOS 27.3で改善されました。Safariとstandalone環境での印刷動作を実機で比較し、印刷ダイアログ、印刷プレビュー、beforeprint、afterprint、matchMedia('print')のアップデート前後の検証結果を紹介します。",
+    "excerpt": "iPhoneのPWAで動かなかったwindow.print()が、iOS 27.3でついに復活。以前と同じ検証ページを使って、印刷画面と関連イベントの動作を再検証しました。",
+    "summary": "iOS 27では、Safariで正常に動作するwindow.print()が、ホーム画面から起動したPWAでは反応しない現象を確認していました。\nJavaScriptの呼び出し自体は通るものの、beforeprint、afterprint、matchMedia('print')も反応せず、印刷画面が表示されない状態でした。\n\n**2026年12月16日、iOS 27.3で再検証した結果、印刷画面と印刷プレビューが正常に表示され、関連イベントもすべて確認できました。\n** 実際のプリンターへの出力は未検証ですが、standalone環境で印刷処理が開始されるようになったことを確認しています。\n\nこの記事では、修正前のSafariとPWAの動作比較、iOS 27.3での再検証結果、旧バージョンで印刷機能を提供する場合の代替手段を紹介します。",
     "category": "iphone",
     "published": "2026-09-30",
     "hub": "ios-pwa",
     "translation": "en--ios-pwa-window-print-2",
-    "next_article": "safari-pwa-not-working"
+    "next_article": "safari-pwa-not-working",
+    "attributes": {
+      "対象端末": "iPhone",
+      "検証環境": "iOS 27 / iOS 27.3",
+      "検証内容": "Safari・standaloneでの印刷動作",
+      "検証結果": "iOS 27.3で印刷画面の復旧を確認",
+      "最終検証日": "2026-12-16"
+    }
   },
   "en--ios-pwa-window-print-2": {
     "title": "Does window.print() Work in an iPhone iOS27 PWA? Testing Safari vs Standalone Mode",
@@ -3468,11 +3487,18 @@
     "show_thumbnail": false,
     "meta_description": "I tested window.print() on an iPhone running iOS 27. Printing worked in Safari, but the same page did nothing when launched as a standalone PWA. Here is what happened with beforeprint, afterprint, and matchMedia('print').",
     "excerpt": "The print button worked in Safari, but standalone mode told a different story.",
-    "summary": "In an iOS 27 device test, `window.print()` opened the print interface normally in Safari but did nothing when the same page was launched as a standalone PWA from the iPhone home screen.\n\nJavaScript execution reached the `window.print()` call without an obvious error, but `beforeprint`, `afterprint`, and `matchMedia('print')` showed no response in standalone mode. Safari triggered all three and also displayed a security confirmation during repeated printing attempts.\n\nThis suggests that the print process was not starting in the tested PWA environment, although the underlying cause remains unknown. It could be an iOS restriction, a bug, or another implementation detail.\n\nIf your PWA needs printing, practical alternatives include opening the content in Safari or providing a PDF. These results apply to the tested iOS 27 environment and do not prove that printing fails in every iOS PWA.",
+    "summary": "In my original iOS 27 test, window.print() worked in Safari but failed to initiate the print process in a standalone PWA. The JavaScript call returned, but the print interface, beforeprint, afterprint, and print media changes were absent.\n\n**On December 16, 2026, I repeated the same test on iOS 27.3 and confirmed that the print interface, print preview, and all monitored print-related events were working again.** Physical printer output has not been tested.\n\nThis article documents the original issue, the differences between Safari and standalone mode, the iOS 27.3 test results, and alternative printing approaches for older iOS versions.",
     "category": "iOS",
     "published": "2026-09-30",
     "hub": "ios-pwa-en",
     "translation": "ios-pwa-window-print",
+    "attributes": {
+      "Target Device": "iPhone",
+      "Test Environment": "iOS 27 / iOS 27.3",
+      "Test Details": "Printing in Safari and standalone mode",
+      "Test Result": "Print interface restored in iOS 27.3",
+      "Last Tested": "2026-12-16"
+    },
     "next_article": "en--pwa-detect-standalone-launch-2"
   },
   "android-home-screen-add-install-missing": {
