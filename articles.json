@@ -523,7 +523,7 @@
     "next_article": "en--localstorage-limits"
   },
   "localstorage-limit": {
-    "title": "ローカルストレージの限界とは？容量・削除タイミング・安全性を徹底解説【中級者向け】",
+    "title": "localStorageの容量上限は？ローカルストレージの削除条件・安全性も解説",
     "permalink": "localstorage-limit",
     "language": "ja",
     "show_thumbnail": false,
