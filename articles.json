@@ -1,4 +1,22 @@
 {
+  "simple-blog-system-markdown-json": {
+    "title": "シンプルなブログシステムとは？MarkdownとJSONだけで実現するブログ運営",
+    "meta_description": "シンプルなブログシステムを作る方法と設計思想を、OJapp Blog Kitの実際の運営をもとに紹介。MarkdownとJSONで記事を管理し、ビルド時にSEO情報、OGP、WebP、目次、検索、RSS、サイトマップを自動生成する仕組みとAI時代の執筆方法を解説します。",
+    "excerpt": "記事を書くことに集中するために、公開までの仕事をどこまで自動化できるか。Tipsを支える静的ブログエンジンの設計思想を紹介します。",
+    "summary": "シンプルなブログシステムとは、記事を書いた後の公開作業をできるだけ自動化する仕組みです。OJapp Blog Kitでは本文をMarkdown、タイトルや公開日などの記事情報をJSONで管理し、ビルド時に静的HTMLを生成します。投稿管理画面や記事保存用データベースは不要です。\n\ncanonicalや構造化データなどのSEO関連情報、OGP画像、WebP画像、目次、検索、関連記事、RSS、サイトマップもビルドで生成します。GitHubとCloudflareを連携すれば、記事の更新から公開まで自動化できます。\n\n実際にTipsではAIによる執筆補助や翻訳にもこの形式を活用し、日英のMarkdownと記事情報を一つのZIPにまとめて作成しています。記事を普通のファイルで保持することで、編集環境や配信先も選びやすくなります。",
+    "category": "OJapp Dev Log",
+    "published": "2026-12-25",
+    "hub": "dev-seo"
+  },
+  "en--simple-blog-system-markdown-json": {
+    "title": "What Is a Simple Blog System? Running a Blog with Markdown and JSON",
+    "meta_description": "See how OJapp Blog Kit uses Markdown and JSON to generate static pages, SEO metadata, Open Graph images, WebP, RSS, and sitemaps for a simpler blogging workflow.",
+    "excerpt": "How much of publishing can be automated so we can focus on writing? Explore the design of the static blog engine behind OJapp Tips.",
+    "summary": "A simple blog system automates the work that comes after writing. OJapp Blog Kit stores article content in Markdown and titles, dates, and other metadata in JSON, then generates static HTML at build time. No dedicated publishing dashboard or database for posts is required.\n\nThe build generates SEO metadata and structured data, Open Graph images, WebP images, tables of contents, search, related posts, RSS, and sitemaps. GitHub and Cloudflare can automate deployment when articles change.\n\nOn Tips, I use this format with AI-assisted writing and translation, producing Japanese and English Markdown files and shared article metadata in a single ZIP. Keeping articles as ordinary files also makes it easier to choose your editing tools and hosting provider.",
+    "category": "OJapp Dev Log",
+    "published": "2026-12-25",
+    "hub": "dev-seo-en"
+  },
   "free-blog-github-cloudflare": {
     "title": "無料ブログを作成するなら自分で運営するという選択肢｜GitHubとCloudflareで簡単開設",
     "meta_description": "無料でブログを作成・開設したい人へ。GitHubとCloudflare、OJapp Blog Kitを組み合わせて自分専用の静的ブログを作る方法を紹介します。ブラウザだけで始める手順、無料枠と独自ドメインの費用、スマホから記事を更新する方法まで解説します。",
@@ -23,7 +41,7 @@
     "excerpt": "ブログエンジンの仕組みはそのまま。わずかな設定で、GitHubリポジトリの作成から公開までを一つの導入フローにまとめました。",
     "summary": "Deploy to Cloudflareを使うと、公開GitHubリポジトリから利用者自身のGitHub・Cloudflare環境に静的サイトを導入できます。OJapp Blog Kitは推奨公開先をPagesからWorkers Static Assetsへ変更し、既存のビルド処理を活かして対応しました。\n\npackage.jsonにビルドとデプロイのコマンドを用意し、wrangler.jsoncのassets.directoryで生成ファイルの出力先を指定します。静的配信だけなら独自のWorkerスクリプトは不要です。リポジトリを指定したボタンから、認証・設定・初回公開へ進めます。\n\n公開後は本番ブランチへの変更で自動ビルド・公開されます。Blog Kitでは公開URLに合わせてsite.jsonのurlを変更することで、canonicalやサイトマップなどを正しいURLで生成できます。",
     "category": "OJapp Dev Log",
-    "published": "2026-12-21",
+    "published": "2026-12-24",
     "attributes": {
       "対象": "静的サイトジェネレーター（SSG）",
       "公開環境": "Cloudflare Workers Static Assets",
@@ -37,7 +55,7 @@
     "excerpt": "The same blog engine, a much shorter setup process. Here is how I combined repository creation, building, and deployment into one onboarding flow.",
     "summary": "Deploy to Cloudflare lets users launch a static site from a public GitHub repository in their own GitHub and Cloudflare accounts. Blog Kit now recommends Workers Static Assets instead of Pages while retaining its existing build process.\n\nDefine build and deployment commands in package.json, point assets.directory in wrangler.jsonc at the generated output, and add a linked deploy button to the README. No custom Worker script is needed for static-only hosting. Users authorize the connection, review settings, and deploy through Cloudflare.\n\nChanges pushed to the production branch trigger automatic builds and deployments. In Blog Kit, update the url in site.json after the first deployment so canonical links, sitemap URLs, and OGP information use the actual public address.",
     "category": "OJapp Dev Log",
-    "published": "2026-12-21",
+    "published": "2026-12-24",
     "attributes": {
       "Target": "Static site generator (SSG)",
       "Hosting": "Cloudflare Workers Static Assets",
