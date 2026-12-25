@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 # PWAアップデートログ 2026
@@ -8,8 +8,46 @@ PWA、ホーム画面UX、Web Appのインストール挙動、Web App Manifest�
 
 仕様書の更新をすべて掲載するのではなく、PWAの制作・運用・実機検証に影響するものを中心にまとめます。詳しい検証記事を公開した項目には、記事へのリンクを追加します。
 
-> **最終更新：2026年12月20日**  
+> **最終更新：2026年12月25日**  
 > 新しい情報を上に追加しています。
+
+## 2026/12/23｜外部PWAインストール時のセキュリティ処理を強化
+
+**ステータス：Chromium開発ブランチに反映済み**
+
+Chromiumにおいて、`<install>`要素および`navigator.install()`による外部Manifest取得時のセキュリティ処理が更新された。
+
+主な変更点は以下のとおり。
+
+- ローカルネットワークへのアクセス権限確認
+- Manifest取得時のCookie送信の抑制
+- ページ遷移時のManifest取得処理の中断
+- `Connection-Allowlist`による通信先制限の適用
+
+外部サイトのPWAを直接インストールできるWeb Install APIにおいて、Manifest取得時の安全性を高める変更となる。
+
+PWA紹介サイトやアプリカタログを構築する際は、Manifestの配信方法や認証の有無にも注意が必要となる。
+
+安定版Chromeへの反映時期は未確認。
+
+- [Chromium実装コミット](https://github.com/chromium/chromium/commit/039e47ac46f60619d2e4a2ffcd67a3c865d6abc8)
+
+## 2026/12/19｜AndroidのPWAインストール基盤「TWA Installer」への移行準備が進む
+
+**ステータス：開発中**
+
+Chromiumに、WebAPKのインストール時に使用されるManifestの機能や、アプリの更新理由を計測する処理が追加された。
+
+これは、現在のWebAPKに代わる新しいインストール基盤「TWA Installer」への移行準備の一環となる。
+
+TWA InstallerはAndroid側でPWAのインストールを管理する仕組みで、Chrome以外のブラウザにもAndroidアプリとしてのPWAインストール機能を開放することを目的としている。
+
+Googleは将来的にWebAPKを置き換える方針を示しており、Android 17の2027年半ばのリリースで提供される予定。
+
+同一ドメインでの複数インストールや、動的に生成されたManifestの扱い、インストール後のアプリ情報の更新挙動など、既存のPWAへの影響については今後の検証が必要となる。
+
+- [Chromium実装コミット](https://github.com/chromium/chromium/commit/b605a0df538648ba9d43397a48655fe850881ec7)
+- [Google公式の開発方針（Issue Tracker）](https://issuetracker.google.com/issues/543049061)
 
 ## 2026年12月19日｜ManifestなしのWebサイトをアプリ化する仕様案
 

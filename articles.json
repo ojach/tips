@@ -1,4 +1,32 @@
 {
+  "deploy-to-cloudflare-ssg": {
+    "title": "Deploy to Cloudflareの使い方｜静的サイトジェネレーターをわずかな設定でワンクリック導入に対応させる方法",
+    "meta_description": "Deploy to Cloudflareを使って静的サイトジェネレーターをワンクリック導入に対応させる方法を解説。OJapp Blog Kitで実際に変更したpackage.json、wrangler.jsonc、READMEの設定から、Workers Static Assetsへの公開と自動ビルドの仕組みまで紹介します。",
+    "excerpt": "ブログエンジンの仕組みはそのまま。わずかな設定で、GitHubリポジトリの作成から公開までを一つの導入フローにまとめました。",
+    "summary": "Deploy to Cloudflareを使うと、公開GitHubリポジトリから利用者自身のGitHub・Cloudflare環境に静的サイトを導入できます。OJapp Blog Kitは推奨公開先をPagesからWorkers Static Assetsへ変更し、既存のビルド処理を活かして対応しました。\n\npackage.jsonにビルドとデプロイのコマンドを用意し、wrangler.jsoncのassets.directoryで生成ファイルの出力先を指定します。静的配信だけなら独自のWorkerスクリプトは不要です。リポジトリを指定したボタンから、認証・設定・初回公開へ進めます。\n\n公開後は本番ブランチへの変更で自動ビルド・公開されます。Blog Kitでは公開URLに合わせてsite.jsonのurlを変更することで、canonicalやサイトマップなどを正しいURLで生成できます。",
+    "category": "OJapp Dev Log",
+    "published": "2026-12-21",
+    "attributes": {
+      "対象": "静的サイトジェネレーター（SSG）",
+      "公開環境": "Cloudflare Workers Static Assets",
+      "構成": "GitHub / Node.js / Wrangler"
+    },
+    "hub": "dev-seo"
+  },
+  "en--deploy-to-cloudflare-ssg": {
+    "title": "How to Add One-Click Deployment to a Static Site Generator with Deploy to Cloudflare",
+    "meta_description": "Learn how to add Deploy to Cloudflare to a static site generator using Blog Kit’s actual package.json, wrangler.jsonc, and Workers Static Assets setup.",
+    "excerpt": "The same blog engine, a much shorter setup process. Here is how I combined repository creation, building, and deployment into one onboarding flow.",
+    "summary": "Deploy to Cloudflare lets users launch a static site from a public GitHub repository in their own GitHub and Cloudflare accounts. Blog Kit now recommends Workers Static Assets instead of Pages while retaining its existing build process.\n\nDefine build and deployment commands in package.json, point assets.directory in wrangler.jsonc at the generated output, and add a linked deploy button to the README. No custom Worker script is needed for static-only hosting. Users authorize the connection, review settings, and deploy through Cloudflare.\n\nChanges pushed to the production branch trigger automatic builds and deployments. In Blog Kit, update the url in site.json after the first deployment so canonical links, sitemap URLs, and OGP information use the actual public address.",
+    "category": "OJapp Dev Log",
+    "published": "2026-12-21",
+    "attributes": {
+      "Target": "Static site generator (SSG)",
+      "Hosting": "Cloudflare Workers Static Assets",
+      "Stack": "GitHub / Node.js / Wrangler"
+    },
+    "hub": "dev-seo-en"
+  },
   "website-downtime-seo": {
     "title": "Webサイトは何日間停止するとGoogleの検索結果から消えるのか？",
     "permalink": "website-downtime-seo",
