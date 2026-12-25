@@ -1,4 +1,22 @@
 {
+  "free-blog-github-cloudflare": {
+    "title": "無料ブログを作成するなら自分で運営するという選択肢｜GitHubとCloudflareで簡単開設",
+    "meta_description": "無料でブログを作成・開設したい人へ。GitHubとCloudflare、OJapp Blog Kitを組み合わせて自分専用の静的ブログを作る方法を紹介します。ブラウザだけで始める手順、無料枠と独自ドメインの費用、スマホから記事を更新する方法まで解説します。",
+    "excerpt": "無料ブログサービスを探す前に、自分のブログを持つという選択肢。ブラウザだけで開設し、スマホからでも記事を更新できます。",
+    "summary": "無料ブログなら、GitHubとCloudflareを使って自分で運営できます。GitHubに記事や設定を保存し、Cloudflareで静的ファイルを生成・公開する仕組みです。OJapp Blog KitならDeploy to Cloudflareボタンからリポジトリ作成、初回ビルド、公開まで進められ、端末に開発環境を準備する必要はありません。\n\n初回公開後はsite.jsonのブログ名や公開URLを変更し、Markdownで記事を書きます。GitHubの本番ブランチへ変更を反映すると自動でビルド・公開されます。スマホのブラウザからも更新できます。\n\n静的ファイルの配信は無料で、ビルドも無料枠内で運営できます。workers.devのURLならドメイン購入は不要ですが、独自ドメインを取得する場合は登録・更新費用がかかります。記事やデザインを自分のリポジトリで管理できるのも魅力です。",
+    "category": "OJapp Dev Log",
+    "published": "2026-12-25",
+    "hub": "dev-seo"
+  },
+  "en--free-blog-github-cloudflare": {
+    "title": "How to Start Your Own Free Blog with GitHub and Cloudflare",
+    "meta_description": "Create a free blog of your own with GitHub, Cloudflare, and OJapp Blog Kit. Learn browser-based setup, hosting costs, and how to publish from your phone.",
+    "excerpt": "Go beyond hosted blogging platforms and create your own blog for free. Set it up in a browser, then publish posts even from your phone.",
+    "summary": "You can start a free blog of your own with GitHub and Cloudflare. GitHub stores the articles and configuration; Cloudflare builds and hosts the static website. With Blog Kit, the Deploy to Cloudflare button takes you through repository creation, the first build, and publication in a browser without installing local development tools.\n\nAfter deployment, update the site name and public URL in site.json, then write articles in Markdown. Changes to the production branch trigger automatic builds and deployments, and you can also edit from a smartphone.\n\nStatic asset requests are free, and builds can stay within the free allowance. A workers.dev address requires no domain purchase; a newly registered custom domain costs registration and renewal fees. Your articles and design stay in your own repository.",
+    "category": "OJapp Dev Log",
+    "published": "2026-12-25",
+    "hub": "dev-seo-en"
+  },
   "deploy-to-cloudflare-ssg": {
     "title": "Deploy to Cloudflareの使い方｜静的サイトジェネレーターをわずかな設定でワンクリック導入に対応させる方法",
     "meta_description": "Deploy to Cloudflareを使って静的サイトジェネレーターをワンクリック導入に対応させる方法を解説。OJapp Blog Kitで実際に変更したpackage.json、wrangler.jsonc、READMEの設定から、Workers Static Assetsへの公開と自動ビルドの仕組みまで紹介します。",
