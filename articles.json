@@ -1842,13 +1842,13 @@
     "permalink": "en/pwa-install-button-not-showing-2",
     "language": "en",
     "show_thumbnail": false,
-    "meta_description": "If your PWA install button is not showing, the cause is often a missing manifest setting, Service Worker issue, HTTPS problem, or browser-specific behavior.",
     "excerpt": "If your PWA install button is not showing, the cause is often a missing manifest setting, Service Worker issue, HTTPS problem, or browser-specific behavior.",
     "category": "Web Development",
     "published": "2026-05-29",
     "hub": "pwa-install-en",
     "translation": "pwa-install-button-not-showing",
-    "summary": "While testing PWA behavior myself, I often hit the same confusing situation: the manifest was there, the page worked, but the browser still would not offer installation. That is what makes this problem annoying. For a PWA, the Web App Manifest is one of the most important files.\n\nIt defines the app name, icon, display mode, start URL, and other app-like settings. PWAs generally need to run in a secure HTTPS environment. If something works during local development but fails in production, it is worth checking the actual URL and hosting setup.\n\nOn Android Chrome, when the conditions are met, the browser may show an install prompt or install button.",
+    "meta_description": "PWA install button not showing in Chrome? Check manifest errors, icon sizes and formats, HTTPS, and installation conditions using Chrome DevTools.",
+    "summary": "A missing PWA install button does not necessarily mean installation is impossible. First check the browser menu, then inspect the manifest in Chrome DevTools. Incorrect icon dimensions, unsupported formats such as JPEG, invalid MIME types, and maskable-only icons can prevent Chrome from offering installation. A Service Worker is not a universal installation requirement.",
     "next_article": "en--how-to-check-pwa-status"
   },
   "en--how-pwa-offline-support-works": {
