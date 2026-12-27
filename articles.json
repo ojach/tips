@@ -1,4 +1,40 @@
 {
+  "ai-blog-writing-style-guide": {
+    "title": "AIでブログ記事を書くときの指示書の作り方｜writing-style.mdで執筆ルールを統一する",
+    "meta_description": "AIにブログ記事を依頼するたび同じ指示を繰り返していませんか。OJapp Tipsで実際に使用しているwriting-style.mdを例に、文体、一次情報、記事構成、SEO、MarkdownとJSONの出力形式を共通ルールとして整理する方法を紹介します。ブログらしい文章を保ちながら記事作成を効率化するための実践ガイドです。",
+    "excerpt": "毎回プロンプトを考えるより、自分のブログの書き方を一つのファイルに。実際に使っている執筆指示書の作り方を紹介します。",
+    "summary": "AIにブログ記事を依頼するたび同じ条件を伝えるなら、共通の執筆ルールをMarkdownファイルにまとめておくと便利です。OJapp Tipsではwriting-style.mdを用意し、ブログの立場、口調、事実と推測の区別、検索意図、見出し、要約、出力形式を整理しています。\n\n新記事では指示書と今回のテーマ、検証メモ、伝えたい結論を渡します。記事構成には自由度を残し、出力形式は正確に指定するのがポイントです。Blog Kitでは日本語・英語のMarkdownと追記用articles.jsonをZIPで受け取り、公開用ファイルとして扱います。\n\n公開前には検証結果や事実の正確さ、内部リンク、日英の意味、ファイル構文を確認します。繰り返し起きる問題を共通ルールに反映し、記事固有の条件はその都度伝えましょう。AIの種類が変わっても再利用できる、自分のブログの執筆方法を整えられます。",
+    "category": "SEO",
+    "published": "2026-12-27",
+    "hub": "dev-seo"
+  },
+  "en--ai-blog-writing-style-guide": {
+    "title": "How to Create an AI Blog Writing Guide: Consistent Articles with writing-style.md",
+    "meta_description": "Create a reusable AI writing guide with rules for tone, evidence, SEO, Markdown, and JSON. Learn how OJapp Tips uses writing-style.md to publish articles.",
+    "excerpt": "Instead of repeating the same prompt, put your blog's writing rules into one file. Here is how I use a real writing guide to create articles.",
+    "summary": "When you repeatedly give AI the same instructions for blog articles, save the shared rules in a Markdown file. At OJapp Tips, I use writing-style.md to define the blog's perspective, tone, treatment of facts and assumptions, search intent, headings, summaries, and output format.\n\nFor a new article, provide the guide along with the topic, firsthand notes, and intended conclusion. Leave flexibility in the article structure, but specify file formats precisely. With Blog Kit, I receive Japanese and English Markdown files and an articles.json file containing the new entries in a ZIP archive.\n\nBefore publishing, check the accuracy of the evidence, internal links, translations, and file syntax. Add recurring problems to the shared rules and keep article-specific requirements in individual prompts. This creates a writing workflow that reflects your own blog and can be reused even if you switch AI tools.",
+    "category": "SEO",
+    "published": "2026-12-27",
+    "hub": "dev-seo-en"
+  },
+  "ai-writing-firsthand-information": {
+    "title": "AI記事に一次情報を入れる方法｜実体験・検証結果をAIに渡してSEO記事を作る",
+    "meta_description": "AIを使ってSEO記事を書くとき、一次情報をどのように集め、AIに渡せばよいのでしょうか。PWAのアイコンを変更して1ヶ月検証した実例から、検索意図に沿った疑問の設定、検証メモの作り方、事実と推測を分ける指示、公開前の確認まで、個人開発者が実践する記事作成の流れを紹介します。",
+    "excerpt": "AIに記事を書いてもらう前に、自分で記事の材料を作る。PWAの実機検証を例に、一次情報を記事へ活かす方法を紹介します。",
+    "summary": "AIを使って記事を書くなら、最初に読者の疑問を決め、自分の体験や検証結果などの一次情報を準備します。一次情報には実機で観察した結果や情報の発信元が公開した資料などがあり、他者の記事や推測とは区別することが大切です。\n\nOJapp Tipsでは、PWAのアイコン画像を変更し、Manifestのidは維持して検証しました。iPhoneとAndroidでは1ヶ月経過しても古いアイコンのままで、追加し直すと新しい画像になりました。PCでは更新案内から更新できました。こうした条件、変更点、結果をメモにしてAIに渡すことで、一般的な説明だけでは得られない情報を記事にできます。\n\nAIには文章の整理や構成を任せ、未確認の原因や経験を事実として追加させないようにします。公開前には、読者が知りたい答えと根拠、具体的な対応方法が揃っているかを確認しましょう。",
+    "category": "SEO",
+    "published": "2026-12-27",
+    "hub": "dev-seo"
+  },
+  "en--ai-writing-firsthand-information": {
+    "title": "How to Add Firsthand Information to AI-Written Articles: From Real Tests to Useful SEO Content",
+    "meta_description": "Learn how to collect original evidence, brief AI with real test results, and create useful SEO content using a one-month PWA icon experiment as an example.",
+    "excerpt": "Create the material for your article before asking AI to write it. A real PWA experiment shows how firsthand information can make AI-assisted writing more useful.",
+    "summary": "Start with a reader's question and gather firsthand information before asking AI to write an article. Primary information includes your own observations and original research, as well as material published by the original source. Keep it separate from third-party reports and assumptions.\n\nAt OJapp Tips, I changed a PWA's icon image while keeping its manifest ID unchanged. After one month, the iPhone and Android home screen icons still showed the old image. Adding the app again displayed the new icon. On a PC, I could update the app through an update prompt. Recording these conditions, changes, and results gives AI material that goes beyond generic explanations.\n\nUse AI to organize the evidence and write clearly, without introducing untested causes or invented experiences as facts. Before publishing, check that the article answers the original question, supports the answer with evidence, and explains what the reader can do.",
+    "category": "SEO",
+    "published": "2026-12-27",
+    "hub": "dev-seo-en"
+  },
   "simple-blog-system-markdown-json": {
     "title": "シンプルなブログシステムとは？MarkdownとJSONだけで実現するブログ運営",
     "meta_description": "シンプルなブログシステムを作る方法と設計思想を、OJapp Blog Kitの実際の運営をもとに紹介。MarkdownとJSONで記事を管理し、ビルド時にSEO情報、OGP、WebP、目次、検索、RSS、サイトマップを自動生成する仕組みとAI時代の執筆方法を解説します。",
