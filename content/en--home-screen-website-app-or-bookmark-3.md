@@ -1,4 +1,4 @@
-Both iPhone and Android let you add websites to your home screen.</p>
+Both iPhone and Android let you add websites to your home screen.
 
 Once added, the website gets an icon that sits alongside your regular apps. Tap it, and the website opens.
 

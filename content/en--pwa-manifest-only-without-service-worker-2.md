@@ -1,4 +1,4 @@
-In the previous article, I revisited the old rule that a PWA requires a Service Worker.</p>
+In the previous article, I revisited the old rule that a PWA requires a Service Worker.
 
 In current Chrome, the conclusion is clear: **a PWA can be installable without a Service Worker.**
 

@@ -11,7 +11,7 @@ If the browser UI disappears and the page looks completely like an app, it sound
 
 But after testing it in PWA LAB, I found a pretty realistic difference between platforms.
 
-**In short: on Android, it can feel very app-like. On iPhone, you should not expect much from it.**</p>
+**In short: on Android, it can feel very app-like. On iPhone, you should not expect much from it.**
 
 ## What is display?
 

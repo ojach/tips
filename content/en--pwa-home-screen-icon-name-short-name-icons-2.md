@@ -1,4 +1,4 @@
-When you add a PWA to the home screen, it starts to look like something more permanent than a normal browser page.</p>
+When you add a PWA to the home screen, it starts to look like something more permanent than a normal browser page.
 
 There is an icon, and there is usually a name displayed with it.
 

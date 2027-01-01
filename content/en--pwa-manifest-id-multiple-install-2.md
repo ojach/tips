@@ -1,4 +1,4 @@
-The Web App Manifest includes a member called `id`.</p>
+The Web App Manifest includes a member called `id`.
 
 Unlike `name`, `icons`, or `start_url`, users do not normally see it.
 

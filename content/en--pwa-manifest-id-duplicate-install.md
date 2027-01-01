@@ -7,7 +7,7 @@ But when you want to handle multiple PWAs on the same domain, or generate app-li
 
 After a lot of rough testing in PWA LAB, I ended up with one very simple pattern: <strong>remove `id` and use `start_url: "."`</strong>.
 
-This article explains why that can help when you want multiple PWA-style icons from the same domain.</p>
+This article explains why that can help when you want multiple PWA-style icons from the same domain.
 
 ## What is the manifest.json id?
 

@@ -1,4 +1,4 @@
-Web App Manifestには `id` という項目があります。</p>
+Web App Manifestには `id` という項目があります。
 
 `name` や `icons`、`start_url` と比べると、普段ユーザーから見えるものではありません。
 

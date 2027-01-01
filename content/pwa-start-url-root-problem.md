@@ -1,4 +1,4 @@
-PWAのManifestを見ていると、`start_url`に`/`を指定している構成をよく見かけます。</p>
+PWAのManifestを見ていると、`start_url`に`/`を指定している構成をよく見かけます。
 
 ```json
 {

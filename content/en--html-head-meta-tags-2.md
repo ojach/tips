@@ -1,4 +1,4 @@
-When you start writing HTML, one of the first sections you encounter is the `<head>`.</p>
+When you start writing HTML, one of the first sections you encounter is the `<head>`.
 
 You can put all kinds of things there: `title`, `meta` tags, favicons, Open Graph tags, and more.
 

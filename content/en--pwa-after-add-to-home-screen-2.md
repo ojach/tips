@@ -1,4 +1,4 @@
-When building a PWA, it is easy to treat “successfully added to the home screen” as the finish line.</p>
+When building a PWA, it is easy to treat “successfully added to the home screen” as the finish line.
 
 You configure the Manifest, prepare the icon, add the site to the home screen, and confirm that it launches in standalone mode. At that point, it feels like the PWA is complete.
 

@@ -1,4 +1,4 @@
-PWAのWeb App Manifestには、`start_url` という項目があります。</p>
+PWAのWeb App Manifestには、`start_url` という項目があります。
 
 名前だけを見ると簡単です。
 

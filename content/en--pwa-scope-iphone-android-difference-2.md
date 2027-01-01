@@ -1,4 +1,4 @@
-The Web App Manifest has a field called `scope`.</p>
+The Web App Manifest has a field called `scope`.
 
 It is commonly described as the URL range that belongs to the PWA.
 

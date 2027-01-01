@@ -1,4 +1,4 @@
-Once you can detect whether a PWA is running from the home screen, the next interesting step is to **change what users see in that mode.**</p>
+Once you can detect whether a PWA is running from the home screen, the next interesting step is to **change what users see in that mode.**
 
 The normal browser version can remain an ordinary website, while a standalone launch can show a dedicated menu, a welcome-back message, a special offer, or another home-screen-specific element.
 

@@ -1,4 +1,4 @@
-After using a website from your home screen for a while, you may eventually decide to remove it.</p>
+After using a website from your home screen for a while, you may eventually decide to remove it.
 
 Because the icon sits next to regular apps, that can raise an important question: **if I delete this icon, does all of the website's data disappear too?**
 

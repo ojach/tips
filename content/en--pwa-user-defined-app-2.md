@@ -1,4 +1,4 @@
-PWAs allow websites and individual web pages to be added to the home screen and used as app-like entry points.</p>
+PWAs allow websites and individual web pages to be added to the home screen and used as app-like entry points.
 
 Until now, most discussions around PWA design have focused on one question: **what kind of app should the developer create?** Should the entire site become one app? Or should a specific page become one app?
 

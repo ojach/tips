@@ -1,4 +1,4 @@
-I think web tools are one of the most natural use cases for PWAs.</p>
+I think web tools are one of the most natural use cases for PWAs.
 
 The reason is simple.
 

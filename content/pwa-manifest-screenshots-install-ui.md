@@ -1,4 +1,4 @@
-Web App Manifestには `screenshots` という項目があります。</p>
+Web App Manifestには `screenshots` という項目があります。
 
 名前の通り、PWAのスクリーンショット画像をManifestへ登録するための機能です。
 

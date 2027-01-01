@@ -1,4 +1,4 @@
-Over the last five articles, I have revisited several long-standing assumptions about PWAs using current behavior and real-device testing.</p>
+Over the last five articles, I have revisited several long-standing assumptions about PWAs using current behavior and real-device testing.
 
 A Service Worker is no longer required simply for installation.
 

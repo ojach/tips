@@ -1,4 +1,4 @@
-What kinds of websites are actually a good fit for PWA?</p>
+What kinds of websites are actually a good fit for PWA?
 
 E-commerce, blogs, membership services, and web applications are common answers.
 

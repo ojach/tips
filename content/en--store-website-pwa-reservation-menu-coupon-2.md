@@ -1,4 +1,4 @@
-Restaurants, salons, clinics, shops, and other local businesses can use PWA in a very practical way.</p>
+Restaurants, salons, clinics, shops, and other local businesses can use PWA in a very practical way.
 
 That does not necessarily mean building a complete custom app for the business.
 

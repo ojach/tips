@@ -1,4 +1,4 @@
-Web App Manifestには `scope` という項目があります。</p>
+Web App Manifestには `scope` という項目があります。
 
 PWAを調べると「アプリとして扱うURLの範囲を指定するもの」と説明されることが多い設定です。
 

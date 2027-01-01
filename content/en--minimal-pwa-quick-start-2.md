@@ -1,4 +1,4 @@
-Whenever people talk about adding PWA support, the project somehow becomes much bigger than it needs to be.</p>
+Whenever people talk about adding PWA support, the project somehow becomes much bigger than it needs to be.
 
 Create a `manifest.json`. Write a Service Worker. Design a caching strategy. Add push notifications...
 

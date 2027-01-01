@@ -1,4 +1,4 @@
-PWAのWeb App Manifestには、アプリの見え方を決める `display` という項目があります。</p>
+PWAのWeb App Manifestには、アプリの見え方を決める `display` という項目があります。
 
 その中でもよく使われるのが `standalone` と `fullscreen` です。
 

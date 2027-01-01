@@ -12,7 +12,7 @@ While building PWA LAB, OJapp, and Petal, I tested Add to Home Screen behavior m
 
 What I learned is this: to make a PWA feel closer to a native app, flashy features matter less than small details like **launch behavior, spacing, colors, scrolling, and back navigation**.
 
-In this article, I will organize practical UX improvements for making a PWA feel more app-like based on real device behavior.</p>
+In this article, I will organize practical UX improvements for making a PWA feel more app-like based on real device behavior.
 
 ## First: PWAs look different on iPhone and Android
 

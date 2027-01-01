@@ -1,4 +1,4 @@
-You are viewing a web page on your iPhone and decide, “I want to open this page quickly later,” so you add it to your Home Screen.</p>
+You are viewing a web page on your iPhone and decide, “I want to open this page quickly later,” so you add it to your Home Screen.
 
 But when you tap the new icon, **a different page opens instead of the page you added.**
 

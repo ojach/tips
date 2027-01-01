@@ -1,4 +1,4 @@
-**“Did Apple kill PWAs on iPhone?”**</p>
+**“Did Apple kill PWAs on iPhone?”**
 
 If you searched for information about Progressive Web Apps on iOS over the last few years, you may have seen claims that Safari was ending PWA support.
 

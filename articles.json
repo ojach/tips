@@ -2840,19 +2840,19 @@
     "next_article": "pwa-display-fullscreen-iphone-android"
   },
   "en--pwa-standalone-vs-fullscreen-2": {
-    "title": "PWA standalone vs fullscreen: What's the Difference and Which Should You Use?",
-    "permalink": "en/pwa-standalone-vs-fullscreen-2",
-    "language": "en",
-    "show_thumbnail": false,
-    "meta_description": "What is the difference between display: standalone and fullscreen in a PWA Web App Manifest? Based on real iPhone and Android testing, this guide compares browser UI, app-like presentation, screen space, platform behavior, and when each display mode makes sense.",
-    "excerpt": "What is the difference between display: standalone and fullscreen in a PWA Web App Manifest? Based on real iPhone and Android testing, this guide compares browser UI, app-like presentation, screen space, platform behavior, and when each display mode makes sense.",
-    "category": "Mobile",
-    "published": "2026-09-09",
-    "hub": "manifest-en",
-    "translation": "pwa-standalone-vs-fullscreen",
-    "summary": "The Web App Manifest includes a display property that controls how a PWA is presented when it launches. Two of the most common values are standalone and fullscreen. From the names alone, the difference sounds obvious: standalone feels like a regular app window, while fullscreen takes over the entire screen.\n\nThe display property tells the browser how the installed web app should be presented when launched from places such as the home screen. If you want more background on Manifest configuration, see How to Build a PWA: A Beginner-Friendly Guide to manifest.json, Service Workers, and Home Screen Setup.",
-    "next_article": "en--pwa-display-fullscreen-iphone-android-2"
-  },
+  "title": "PWA Display Modes Explained: standalone, fullscreen, minimal-ui and browser",
+  "permalink": "en/pwa-standalone-vs-fullscreen-2",
+  "language": "en",
+  "show_thumbnail": false,
+  "meta_description": "Learn how PWA display modes work in the Web App Manifest. Compare standalone, fullscreen, minimal-ui, and browser, including real-device behavior on iPhone and Android.",
+  "excerpt": "Four PWA display modes, two different platforms. Which display mode should you actually use?",
+  "category": "Mobile",
+  "published": "2026-09-09",
+  "hub": "manifest-en",
+  "translation": "pwa-standalone-vs-fullscreen",
+  "summary": "The display property in a Web App Manifest controls how an installed PWA is presented. Its four standard values are `standalone`, `fullscreen`, `minimal-ui`, and `browser`.\n\n`standalone` provides an app-like experience without the normal browser interface. `fullscreen` aims to use the entire screen, while `minimal-ui` retains limited browser controls. `browser` uses the normal browser interface.\n\nHowever, actual behavior depends on the browser and operating system. In PWA LAB testing, Android showed clear visual differences between standalone and fullscreen, while the tested iPhone showed very little difference. Unsupported display modes may also fall back to another mode.\n\nFor most PWAs, standalone is a practical default. Fullscreen is useful when maximizing screen space serves a specific purpose. Developers should verify the actual behavior on their target devices rather than relying solely on Manifest settings.",
+  "next_article": "en--pwa-display-fullscreen-iphone-android-2"
+},
   "pwa-add-to-home-screen-best-timing": {
     "title": "PWAの「ホーム画面に追加」を案内するベストなタイミングは？",
     "permalink": "pwa-add-to-home-screen-best-timing",

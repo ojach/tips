@@ -1,4 +1,4 @@
-The Web App Manifest includes a member called `screenshots`.</p>
+The Web App Manifest includes a member called `screenshots`.
 
 As the name suggests, it lets you provide images that preview your PWA.
 

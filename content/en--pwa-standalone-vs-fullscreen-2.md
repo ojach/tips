@@ -1,14 +1,75 @@
-The Web App Manifest includes a `display` property that controls how a PWA is presented when it launches.</p>
+---
+updated: 2027-01-02
+---
 
-Two of the most common values are `standalone` and `fullscreen`.
+The Web App Manifest provides four standard display modes for PWAs: `standalone`, `fullscreen`, `minimal-ui`, and `browser`.
 
-From the names alone, the difference sounds obvious: standalone feels like a regular app window, while fullscreen takes over the entire screen.
+For most PWAs, I recommend starting with `standalone`. It removes the normal browser interface and provides an app-like experience without requiring the entire screen.
 
-But when I tested both modes on real Android and iPhone devices in PWA LAB, the results were not identical across platforms. **Android showed a clear visual difference, while the iPhone behavior in my tests changed very little.** For most PWAs, I would start with `standalone` and use `fullscreen` only when there is a clear reason to remove as much surrounding UI as possible.
+However, choosing a display mode is not as simple as deciding how much browser UI you want to remove.
 
-## standalone and fullscreen are set with the Manifest display property
+When I tested these settings on real iPhone and Android devices in PWA LAB, I found that the same Manifest configuration could produce noticeably different results depending on the platform.
 
-For standalone:
+## What are PWA display modes?
+
+The `display` property in a Web App Manifest controls how the browser presents a web app when it is launched as an installed application.
+
+For example:
+
+```json
+{
+  "name": "My Web App",
+  "start_url": ".",
+  "display": "standalone"
+}
+```
+
+This configuration requests an app-like window without the normal browser interface.
+
+There are four standard values available.
+
+| Display mode | Intended behavior |
+| --- | --- |
+| `browser` | Normal browser interface |
+| `minimal-ui` | Limited browser navigation controls |
+| `standalone` | Independent, app-like presentation |
+| `fullscreen` | Full-screen presentation without browser UI |
+
+These values describe the intended presentation of a web app. They do not guarantee that every browser and operating system will display exactly the same interface.
+
+## browser: Keep the normal browser interface
+
+```json
+{
+  "display": "browser"
+}
+```
+
+The `browser` mode presents the web app using the normal browser interface.
+
+Users retain familiar browser controls, such as the address bar and navigation buttons.
+
+It is also the default display mode when no valid `display` value is specified.
+
+This mode makes sense when the website benefits from the normal browsing experience rather than an independent app window.
+
+## minimal-ui: Keep essential navigation controls
+
+```json
+{
+  "display": "minimal-ui"
+}
+```
+
+The `minimal-ui` mode requests an app-like presentation while retaining a limited set of browser controls.
+
+Depending on the browser, these may include back, forward, or reload controls.
+
+It sits somewhere between `browser` and `standalone`.
+
+However, the actual controls are determined by the browser. Developers cannot use this setting to specify exactly which buttons should appear.
+
+## standalone: The practical default for most PWAs
 
 ```json
 {
@@ -16,7 +77,26 @@ For standalone:
 }
 ```
 
-For fullscreen:
+The `standalone` mode presents the web app in an independent, app-like window without the normal browser navigation interface.
+
+The operating system may still display elements such as the status bar or system navigation controls.
+
+This is the display mode I normally use when developing PWAs.
+
+It works well for:
+
+- Blogs and articles
+- Ecommerce websites
+- Dashboards
+- Profile pages
+- Booking services
+- General-purpose web tools
+
+For OJapp's 1P1A (One Page. One App.) approach, the main purpose of installing a web page is to make it easier to return to that specific page.
+
+There is usually no reason to remove every part of the surrounding system UI.
+
+## fullscreen: Use the entire screen
 
 ```json
 {
@@ -24,156 +104,179 @@ For fullscreen:
 }
 ```
 
-The `display` property tells the browser how the installed web app should be presented when launched from places such as the home screen.
+The `fullscreen` mode requests a presentation that uses the entire screen without browser UI.
 
-If you want more background on Manifest configuration, see [How to Build a PWA: A Beginner-Friendly Guide to manifest.json, Service Workers, and Home Screen Setup](https://tips.ojapp.app/en/how-to-pwa-2/).
+It is particularly useful when additional screen space directly improves the experience.
 
-## The difference is very visible on Android
+Examples include games, timers, presentation tools, digital signage, and immersive media interfaces.
 
-In my Android testing, standalone and fullscreen produced clearly different results.
+However, fullscreen is not automatically a better choice simply because it looks more like a native app.
 
-### standalone
+The interface itself should benefit from the additional screen space.
 
-`standalone` gave me what I would describe as the normal PWA experience.
+Also, the Manifest's `fullscreen` display mode is separate from the JavaScript Fullscreen API. Setting `display: fullscreen` does not automatically place a document into a Fullscreen API session.
 
-The large browser address bar was gone and the app felt separate from a normal browser tab.
+## PWA display modes on iPhone and Android
 
-In my test environment, Android still displayed a toolbar.
+This is where the Manifest specification and actual device behavior become particularly interesting.
 
-So it felt app-like without completely taking control of the screen.
+In PWA LAB, I tested all four display modes on real devices:
 
-### fullscreen
+- `browser`
+- `minimal-ui`
+- `standalone`
+- `fullscreen`
 
-With `fullscreen`, Android removed that toolbar as well.
+The most noticeable difference in my testing was between `standalone` and `fullscreen` on Android.
 
-The content used the full display and the result felt much more like a dedicated application.
+### Android: standalone vs fullscreen
 
-That can be useful for experiences such as games, media, timers, or dedicated tools where every part of the screen matters.
+With `standalone`, the normal browser address bar disappeared and the web app felt separate from a browser tab.
 
-<div class="balloon balloon-boder">
-<figure class="balloon__img balloon__img-left">
-<div><img src="/images/appin2.webp" alt=""></div>
-<figcaption class="balloon__name">Appin</figcaption></figure>
+However, some surrounding UI remained visible in my test environment.
 
-<div class='balloon__text balloon__text-right'>Fullscreen is powerful 👻 But don't choose it just because it sounds more app-like. Ask whether your interface actually needs the browser UI to disappear.</div>
-</div>
+Switching to `fullscreen` removed more of that UI and provided a noticeably more immersive presentation.
 
-## On iPhone, my tests showed very little visual difference
+For applications that need as much screen space as possible, this difference can be useful.
 
-The iPhone result was the more interesting part.
+### iPhone: standalone and fullscreen looked almost identical
 
-In PWA LAB, I repeatedly switched the Manifest between `standalone` and `fullscreen`, added the app to the home screen, and launched it again.
+The iPhone result was more interesting.
 
-In my test environment, I did not see a major visual difference between the two modes.
+I repeatedly changed the Manifest between `standalone` and `fullscreen`, added the web app to the Home Screen, and launched it again.
 
-Both appeared as home-screen web apps with a very similar presentation.
+In my test environment, I saw very little visual difference between the two modes.
 
-That was a useful reminder that PWA display settings should not be judged only by their names or by what happens on Android.
+Both appeared as Home Screen web apps with a similar presentation.
 
-I documented that comparison in more detail in [Is display: fullscreen Practical for PWAs? Comparing iPhone and Android Behavior](https://tips.ojapp.app/en/pwa-display-fullscreen-iphone-android-2/).
+This means that a display setting that produces a clear visual difference on Android may not produce the same result on iPhone.
 
-## standalone vs fullscreen at a glance
+I documented this behavior in more detail here:
 
-<table>
-<thead>
-<tr><th>Comparison</th><th>standalone</th><th>fullscreen</th></tr>
-</thead>
-<tbody>
-<tr><td>Android</td><td>App-like mode; toolbar remained in my tests</td><td>Full-screen presentation; toolbar removed in my tests</td></tr>
-<tr><td>iPhone</td><td>Home screen web app presentation</td><td>No major visual difference in my tests</td></tr>
-<tr><td>App-like feel</td><td>Already strong</td><td>Stronger on Android</td></tr>
-<tr><td>Screen space</td><td>Suitable for normal PWA interfaces</td><td>Maximizes available screen area</td></tr>
-<tr><td>Typical use</td><td>Blogs, ecommerce, SaaS, tools</td><td>Games, kiosks, immersive tools, media</td></tr>
-</tbody>
-</table>
+[Is display: fullscreen Practical for PWAs? Comparing iPhone and Android Behavior](https://tips.ojapp.app/en/pwa-display-fullscreen-iphone-android-2/)
 
-The biggest practical difference in my testing was on Android, where fullscreen removed more browser-related interface.
+## PWA display modes comparison
 
-## For a normal PWA, standalone is usually enough
+The following table separates the intended behavior of each display mode from the observations made during my device testing.
 
-If I do not have a specific reason to choose otherwise, I use `standalone`.
+| Display mode | Intended presentation | Typical use |
+| --- | --- | --- |
+| `browser` | Normal browser UI | General browsing |
+| `minimal-ui` | Limited browser controls | Navigation-focused web apps |
+| `standalone` | Independent app-like window | Most installed PWAs |
+| `fullscreen` | Maximum screen space | Games and immersive tools |
 
-It already gives the web app a dedicated, app-like presentation without forcing the interface into a full-screen experience.
+The difference between standalone and fullscreen in my actual device tests was as follows:
 
-That makes it a practical default for things like:
+| Comparison | standalone | fullscreen |
+| --- | --- | --- |
+| Android | App-like presentation with some surrounding UI remaining | More surrounding UI removed |
+| iPhone | Home Screen web app presentation | Very little visual difference |
+| Typical use | General-purpose PWAs | Interfaces requiring maximum screen space |
 
-- blogs
-- product pages
-- booking pages
-- profiles
-- dashboards
-- general-purpose web tools
+The first table describes the intended behavior defined by the display modes. The second describes observations from my test environment.
 
-For a page-focused approach such as OJapp's 1P1A, the goal is often to make an existing web page easy to return to from the home screen. In those cases, there is usually no need to remove every piece of surrounding UI.
+Actual results may vary depending on the device, browser, and operating system version.
 
-## Use fullscreen when the entire screen has a purpose
+## What happens when a display mode is not supported?
 
-Fullscreen is not a better or worse mode. It is simply more appropriate for certain interfaces.
+The Web App Manifest defines a fallback order for display modes.
 
-Examples might include:
-
-- games
-- timers
-- presentation displays
-- digital signage
-- kiosk-style interfaces
-- image or video tools that need maximum screen space
-
-In those cases, removing the toolbar can directly improve the experience.
-
-For a normal article, shop page, or web service, choosing fullscreen only because it “looks more like an app” can be unnecessary.
-
-**The better question is not “can I use fullscreen?” but “does this interface benefit from being fullscreen?”**
-
-## display mode can also be detected from JavaScript
-
-There is another practical advantage to display modes: JavaScript can detect them.
-
-```js
-const isStandalone =
-  window.matchMedia('(display-mode: standalone)').matches;
+```text
+fullscreen
+    ↓
+standalone
+    ↓
+minimal-ui
+    ↓
+browser
 ```
 
-This can be used to change behavior when the PWA is running in standalone mode.
+If the browser does not support the requested display mode, it can fall back to the next supported mode in this sequence.
 
-For example, you can:
+For example, a Manifest requesting `fullscreen` may result in `standalone` if fullscreen presentation is not supported.
 
-- change navigation for home screen users
-- hide an Add to Home Screen message
-- show a special returning-user message
-- track standalone usage separately
+This is one reason why the value written in `manifest.json` should not be treated as proof of the display mode actually being used.
 
-For practical runtime checks like this, see [How to Check PWA Status: Mode, Service Worker, Push, and Installable Explained](https://tips.ojapp.app/en/how-to-check-pwa-status/).
+The Manifest also supports a separate property called `display_override`, which allows developers to request a custom preference order for supported display modes.
 
-## Always verify display settings on real devices
+For the standard display mode definitions and fallback behavior, see the [Web App Manifest specification](https://www.w3.org/TR/appmanifest/#display-member).
 
-The biggest lesson from this test was simple: **do not assume that a display mode will behave identically everywhere.**
+## How to detect the current PWA display mode
 
-In PWA LAB I tested:
+Instead of relying only on the Manifest configuration, you can check the current display mode using JavaScript.
 
-- standalone
-- fullscreen
-- minimal-ui
-- browser
+```js
+function getDisplayMode() {
+  const modes = [
+    'fullscreen',
+    'standalone',
+    'minimal-ui',
+    'browser'
+  ];
 
-Android often showed obvious differences between these settings. On iPhone, some of them produced little or no visible change in my test environment.
+  return modes.find(mode =>
+    window.matchMedia(`(display-mode: ${mode})`).matches
+  ) || 'unknown';
+}
 
-So after changing `display`, I recommend actually adding the PWA to the home screen and launching it on the devices you care about.
+console.log(getDisplayMode());
+```
 
-## If you're unsure, start with standalone
+This checks the display mode reported by the browser rather than simply reading the value requested in the Manifest.
 
-The practical conclusion is simple.
+You can also use the `display-mode` media feature directly in CSS.
 
-**Use standalone for a normal PWA.**
+```css
+@media (display-mode: standalone) {
+  .install-button {
+    display: none;
+  }
+}
 
-**Use fullscreen when you have a clear reason to use the entire screen.**
+@media (display-mode: fullscreen) {
+  .app-header {
+    display: none;
+  }
+}
+```
 
-On Android, fullscreen created a noticeably more immersive result in my testing because the toolbar disappeared.
+This can be useful when adapting navigation, hiding installation prompts, or adjusting an interface for different presentation modes.
 
-On the iPhone I tested, standalone and fullscreen looked almost the same.
+However, the `display-mode` media feature describes the current presentation mode. It is not, by itself, proof that the user launched the app from the Home Screen.
 
-So fullscreen is not a higher-level version of standalone, and standalone is not a compromise.
+For more practical runtime checks, see:
 
-They are different presentation choices for different kinds of interfaces.
+[How to Check PWA Status: Mode, Service Worker, Push, and Installable Explained](https://tips.ojapp.app/en/how-to-check-pwa-status/)
 
-My usual approach is to start with `display: standalone`. If I later find myself thinking, “this toolbar is actually getting in the way,” that is when I test fullscreen.
+## Which PWA display mode should you use?
+
+My usual approach is simple.
+
+Start with `standalone`.
+
+If the web app benefits from keeping browser navigation controls, consider `minimal-ui` or `browser`.
+
+If surrounding UI actually gets in the way of the interface, test `fullscreen`.
+
+The important thing is to choose a display mode based on what the user needs to do, rather than how closely the website resembles a native app.
+
+A product page does not need the same presentation as a game. A dashboard does not necessarily benefit from the same interface as a digital sign.
+
+The display mode should serve the purpose of the web app.
+
+## Always test PWA display modes on real devices
+
+The biggest lesson from my PWA LAB testing was that changing a single Manifest property does not guarantee identical results across platforms.
+
+Android showed noticeable differences between standalone and fullscreen. The iPhone I tested showed very little visual difference.
+
+After changing your Manifest, install the PWA again and launch it on the devices you intend to support.
+
+Check the actual interface, the available screen space, and the display mode reported by the browser.
+
+The Manifest defines how you want your web app to be presented.
+
+The browser and operating system determine how that presentation is actually implemented.
+
+That difference is worth understanding before choosing a PWA display mode.

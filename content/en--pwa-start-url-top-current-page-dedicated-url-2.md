@@ -1,4 +1,4 @@
-The Web App Manifest has a field called `start_url`.</p>
+The Web App Manifest has a field called `start_url`.
 
 At first, it looks simple.
 

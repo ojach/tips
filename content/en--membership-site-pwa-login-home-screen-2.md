@@ -1,4 +1,4 @@
-Membership sites are one of the web experiences that can fit PWA particularly well.</p>
+Membership sites are one of the web experiences that can fit PWA particularly well.
 
 The reason is simple: they already have users who are expected to return.
 

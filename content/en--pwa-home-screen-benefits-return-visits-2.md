@@ -1,4 +1,4 @@
-When people explain the benefits of PWAs, the same features often appear: offline support, push notifications, and an app-like interface.</p>
+When people explain the benefits of PWAs, the same features often appear: offline support, push notifications, and an app-like interface.
 
 Those are real capabilities, but while building OJapp and running experiments in PWA LAB, I started to think that one of the most useful benefits is much simpler.
 

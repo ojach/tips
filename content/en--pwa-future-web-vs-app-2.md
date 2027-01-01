@@ -1,4 +1,4 @@
-When you look up Progressive Web Apps, you often see the same list of features.</p>
+When you look up Progressive Web Apps, you often see the same list of features.
 
 - They can feel like native apps.
 - They can launch from the home screen.

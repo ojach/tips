@@ -1,4 +1,4 @@
-When you start building a PWA, it is easy to want to make it more and more app-like.</p>
+When you start building a PWA, it is easy to want to make it more and more app-like.
 
 Remove browser UI. Use fullscreen. Build your own navigation. Make every transition feel like a native application.
 

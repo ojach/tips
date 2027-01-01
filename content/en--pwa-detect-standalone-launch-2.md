@@ -1,4 +1,4 @@
-When building a PWA, you may want to know whether the current page was opened in a normal browser or launched as an installed, standalone web app.</p>
+When building a PWA, you may want to know whether the current page was opened in a normal browser or launched as an installed, standalone web app.
 
 That distinction becomes useful when you want to change the interface for home screen users, measure PWA launches, or show something only when the web app is running in its app-like mode.
 

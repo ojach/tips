@@ -1,4 +1,4 @@
-When building PWAs, an interesting question eventually comes up.</p>
+When building PWAs, an interesting question eventually comes up.
 
 **Can the same domain provide two, three, or even more separate PWAs?**
 

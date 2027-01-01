@@ -1,4 +1,4 @@
-When people first learn about PWAs, one question often comes up.</p>
+When people first learn about PWAs, one question often comes up.
 
 **“If a website can behave like an app, is it actually safe?”**
 

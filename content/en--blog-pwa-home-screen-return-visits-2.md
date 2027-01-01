@@ -1,4 +1,4 @@
-What actually changes when you turn a blog into a PWA?</p>
+What actually changes when you turn a blog into a PWA?
 
 You might think about app-like display modes, offline reading, or other technical PWA features.
 

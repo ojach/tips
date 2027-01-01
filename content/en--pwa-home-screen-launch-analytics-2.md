@@ -1,4 +1,4 @@
-After users add your PWA to their home screen, an important question comes next: are they actually returning through that icon?</p>
+After users add your PWA to their home screen, an important question comes next: are they actually returning through that icon?
 
 Standard web analytics does not always make that obvious.
 

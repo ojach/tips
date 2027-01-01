@@ -7,7 +7,7 @@ At first, it feels natural to write a fixed URL like `"/lab"` or `"/app"`.
 
 But after testing different patterns in PWA LAB, I started to feel this:
 
-<strong>If there is no special reason to force a fixed page, `start_url: "."` may be the most natural choice.</strong></p>
+<strong>If there is no special reason to force a fixed page, `start_url: "."` may be the most natural choice.</strong>
 
 ## What is start_url?
 

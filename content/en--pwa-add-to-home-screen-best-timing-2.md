@@ -1,4 +1,4 @@
-Once you build a PWA, you probably want users to add it to their home screen.</p>
+Once you build a PWA, you probably want users to add it to their home screen.
 
 That creates another question: when should you actually ask them?
 

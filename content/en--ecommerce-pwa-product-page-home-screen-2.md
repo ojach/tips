@@ -1,4 +1,4 @@
-When people talk about PWA for e-commerce, the usual idea is to turn the entire online store into one app-like experience.</p>
+When people talk about PWA for e-commerce, the usual idea is to turn the entire online store into one app-like experience.
 
 That is a perfectly valid PWA architecture.
 

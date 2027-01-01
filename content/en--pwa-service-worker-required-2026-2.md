@@ -1,4 +1,4 @@
-For years, PWA tutorials have often presented the same basic formula.</p>
+For years, PWA tutorials have often presented the same basic formula.
 
 ```text
 Web App Manifest

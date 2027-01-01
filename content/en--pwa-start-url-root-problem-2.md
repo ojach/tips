@@ -1,4 +1,4 @@
-Look at enough Web App Manifests and you will see the same setting again and again:</p>
+Look at enough Web App Manifests and you will see the same setting again and again:
 
 ```json
 {

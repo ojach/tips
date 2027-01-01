@@ -1,4 +1,4 @@
-You are browsing a website, find a page you expect to use again, and add it to your home screen.</p>
+You are browsing a website, find a page you expect to use again, and add it to your home screen.
 
 Later, you tap the icon and something unexpected happens.
 
