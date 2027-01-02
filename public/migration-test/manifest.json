@@ -1,0 +1,21 @@
+{
+  "name": "Migration Test B",
+  "short_name": "Migration B",
+  "id": "/migration-test/",
+  "start_url": "/migration-test/",
+  "scope": "/migration-test/",
+  "display": "standalone",
+  "theme_color": "#dc2626",
+  "icons": [
+    {
+      "src": "/migration-test/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "migrate_from": [
+    {
+      "id": "https://ojapp.app/migration-test/"
+    }
+  ]
+}
